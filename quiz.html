@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="profilo.html">Profilo</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <a id="link-lezione" href="index.html" class="torna">&larr; Torna alla lezione</a>
+    <h1 id="titolo-quiz">Quiz</h1>
+
+    <div class="avanzamento">
+      <div class="avanzamento-barra"><div id="avanzamento-riempimento"></div></div>
+      <span id="avanzamento-testo"></span>
+    </div>
+
+    <!-- Domanda corrente -->
+    <section id="scheda-domanda" class="blocco">
+      <h2 id="testo-domanda"></h2>
+      <div id="opzioni" class="opzioni"></div>
+      <p id="feedback" class="feedback" hidden></p>
+      <div class="navigazione">
+        <span></span>
+        <button id="bottone-verifica" class="bottone" disabled>Verifica</button>
+      </div>
+    </section>
+
+    <!-- Risultato finale (nascosto fino alla fine) -->
+    <section id="scheda-risultato" class="blocco risultato" hidden></section>
+  </main>
+
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
