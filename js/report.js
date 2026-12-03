@@ -88,6 +88,8 @@ function mostraElencoInvii(invii) {
       riga.appendChild(nuovoElemento("td", null, invio.studente));
       riga.appendChild(nuovoElemento("td", null, invio.punteggio + " / " + invio.totale));
       riga.appendChild(nuovoElemento("td", null, formattaData(invio.inviatoIl)));
+      riga.appendChild(nuovoElemento("td", invio.feedback ? "stato-feedback inviato" : "stato-feedback",
+        invio.feedback ? "Inviato" : "Da inviare"));
       const cella = document.createElement("td");
       const bottone = nuovoElemento("button", "bottone secondario piccolo", "Vedi risposte");
       bottone.addEventListener("click", function () { mostraDettaglio(invio); });
@@ -119,7 +121,52 @@ function mostraDettaglio(invio) {
     dettaglio.appendChild(riga);
   });
 
+  dettaglio.appendChild(creaModuloFeedback(invio));
   dettaglio.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ----- Feedback del docente allo studente -----
+function creaModuloFeedback(invio) {
+  const modulo = nuovoElemento("form", "modulo modulo-feedback");
+  const etichetta = nuovoElemento("label", null, "Feedback per " + invio.studente);
+  etichetta.htmlFor = "testo-feedback";
+  const area = document.createElement("textarea");
+  area.id = "testo-feedback";
+  area.rows = 4;
+  area.maxLength = 1000;
+  area.placeholder = "Es. Ottimo lavoro! Ripassa però la differenza tra liste e tuple.";
+  area.value = invio.feedback ? invio.feedback.testo : "";
+  const errore = nuovoElemento("p", "messaggio-errore");
+  errore.hidden = true;
+  const conferma = nuovoElemento("p", "conferma-feedback");
+  conferma.hidden = !invio.feedback;
+  if (invio.feedback) {
+    conferma.textContent = "Feedback inviato il " + formattaData(invio.feedback.data) +
+      (invio.feedback.letto ? " · letto dallo studente" : " · non ancora letto");
+  }
+  const bottone = nuovoElemento("button", "bottone", invio.feedback ? "Aggiorna feedback" : "Invia feedback");
+  bottone.type = "submit";
+
+  modulo.appendChild(etichetta);
+  modulo.appendChild(area);
+  modulo.appendChild(errore);
+  modulo.appendChild(conferma);
+  modulo.appendChild(bottone);
+
+  modulo.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    const testo = area.value.trim();
+    if (testo.length < 3) {
+      errore.textContent = "Scrivi un feedback di almeno 3 caratteri.";
+      errore.hidden = false;
+      return;
+    }
+    errore.hidden = true;
+    const aggiornato = salvaFeedback(invio.id, testo);
+    mostraElencoInvii(inviiDelTest(testReport.codice));
+    mostraDettaglio(aggiornato);
+  });
+  return modulo;
 }
 
 function mostraReport() {

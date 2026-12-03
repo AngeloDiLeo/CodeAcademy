@@ -988,6 +988,66 @@ html:not(.ruolo-studente) .solo-studente {
   margin: 4px 0 0;
 }
 
+/* ===== Feedback e "I miei test" ===== */
+.stato-feedback {
+  color: var(--testo-chiaro);
+}
+
+.stato-feedback.inviato {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.modulo-feedback {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bordo);
+}
+
+.conferma-feedback {
+  margin: 0;
+  color: var(--verde);
+  font-size: 0.9rem;
+}
+
+.elenco-miei-test {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scheda-mio-test {
+  min-height: 0;
+}
+
+.scheda-mio-test h3 {
+  margin: 0 0 4px;
+}
+
+.scheda-mio-test .dettagli {
+  margin: 0;
+  color: var(--testo-chiaro);
+  font-size: 0.9rem;
+}
+
+.box-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--sfondo);
+  border-left: 5px solid var(--primario);
+}
+
+.box-feedback.nuovo {
+  border-left-color: var(--giallo);
+  background: #fff9db;
+}
+
+.box-feedback p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {

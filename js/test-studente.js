@@ -60,8 +60,9 @@ function mostraEsito(invio) {
     '<div class="icona-risultato">&#128232;</div>' +
     "<h2>Risposte inviate!</h2>" +
     '<p class="punteggio">' + invio.punteggio + " / " + invio.totale + " risposte corrette</p>" +
-    "<p>Inviato il " + formattaData(invio.inviatoIl) + ". Il docente vedrà le tue risposte e potrà inviarti un feedback.</p>" +
-    '<div class="azioni-risultato"><a class="bottone" href="index.html">Torna alle lezioni</a></div>';
+    "<p>Inviato il " + formattaData(invio.inviatoIl) + ". Il docente vedrà le tue risposte e il suo feedback comparirà in \"I miei test\".</p>" +
+    '<div class="azioni-risultato"><a class="bottone" href="miei-test.html">I miei test</a>' +
+    '<a class="bottone secondario" href="index.html">Torna alle lezioni</a></div>';
 }
 
 // Legge le risposte scelte: un indice per domanda (null se manca)

@@ -131,6 +131,48 @@ function registraInvio(test, risposte) {
   return invio;
 }
 
+// Tutti gli invii di uno studente, dal più recente
+function inviiDelloStudente(nome) {
+  return leggiInvii()
+    .filter(function (invio) { return invio.studente.toLowerCase() === nome.toLowerCase(); })
+    .sort(function (a, b) { return b.inviatoIl.localeCompare(a.inviatoIl); });
+}
+
+// Modifica un invio già salvato (usato per il feedback)
+function aggiornaInvio(id, modifica) {
+  const invii = leggiInvii();
+  const invio = invii.find(function (i) { return i.id === id; });
+  if (!invio) {
+    return null;
+  }
+  modifica(invio);
+  salvaInvii(invii);
+  return invio;
+}
+
+// Il docente scrive (o modifica) il feedback per uno studente
+function salvaFeedback(id, testo) {
+  return aggiornaInvio(id, function (invio) {
+    invio.feedback = { testo: testo, data: new Date().toISOString(), letto: false };
+  });
+}
+
+// Lo studente ha letto il feedback
+function segnaFeedbackLetto(id) {
+  return aggiornaInvio(id, function (invio) {
+    if (invio.feedback) {
+      invio.feedback.letto = true;
+    }
+  });
+}
+
+// Quanti feedback lo studente non ha ancora letto
+function feedbackDaLeggere(nome) {
+  return inviiDelloStudente(nome).filter(function (invio) {
+    return invio.feedback && !invio.feedback.letto;
+  }).length;
+}
+
 // Data leggibile in italiano, es. "17/12/2026 10:30"
 function formattaData(testoIso) {
   const data = new Date(testoIso);
