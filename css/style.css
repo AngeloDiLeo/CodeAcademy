@@ -19,6 +19,12 @@
   box-sizing: border-box;
 }
 
+/* Gli elementi con l'attributo hidden restano nascosti
+   anche se hanno un display (flex, grid...) nel CSS */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
