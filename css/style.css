@@ -121,3 +121,80 @@ a {
   color: var(--primario);
   border: 2px solid var(--primario);
 }
+
+/* ===== Percorso delle lezioni (home) ===== */
+.percorso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scheda-lezione {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  border-left: 6px solid var(--primario);
+}
+
+.scheda-lezione .numero {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: var(--primario);
+  color: #fff;
+}
+
+.scheda-lezione .info {
+  flex: 1;
+}
+
+.scheda-lezione h3 {
+  margin: 0 0 4px;
+}
+
+.scheda-lezione p {
+  margin: 0 0 8px;
+  color: var(--testo-chiaro);
+}
+
+.scheda-lezione .stato,
+.scheda-lezione .xp {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-right: 6px;
+  background: var(--sfondo);
+}
+
+.scheda-lezione .xp {
+  background: #fff3bf;
+  color: #8a6d00;
+}
+
+.scheda-lezione.completata {
+  border-left-color: var(--verde);
+}
+
+.scheda-lezione.completata .numero {
+  background: var(--verde);
+}
+
+.scheda-lezione.bloccata {
+  border-left-color: var(--bordo);
+  opacity: 0.6;
+}
+
+.scheda-lezione.bloccata .numero {
+  background: var(--bordo);
+  color: var(--testo-chiaro);
+}

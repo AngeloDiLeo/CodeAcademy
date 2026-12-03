@@ -1,0 +1,59 @@
+// =====================================================
+// Salvataggio dei progressi dell'utente.
+// Per ora i dati restano nel browser (localStorage).
+// Quando ci sarà il backend basterà cambiare solo
+// queste due funzioni: caricaProgressi() e salvaProgressi().
+// =====================================================
+
+const CHIAVE_PROGRESSI = "codeacademy_progressi";
+
+// Progressi di un utente nuovo
+function progressiIniziali() {
+  return {
+    lezioniLette: [],   // id delle lezioni lette fino all'ultimo blocco
+    quizSuperati: {}    // id lezione -> miglior punteggio (es. { 1: 2 })
+  };
+}
+
+function caricaProgressi() {
+  const iniziali = progressiIniziali();
+  try {
+    const testo = localStorage.getItem(CHIAVE_PROGRESSI);
+    if (testo) {
+      // Uniamo i dati salvati con quelli iniziali, così
+      // se in futuro aggiungiamo un campo nuovo non manca mai.
+      return Object.assign(iniziali, JSON.parse(testo));
+    }
+  } catch (errore) {
+    console.warn("Impossibile leggere i progressi:", errore);
+  }
+  return iniziali;
+}
+
+function salvaProgressi(progressi) {
+  try {
+    localStorage.setItem(CHIAVE_PROGRESSI, JSON.stringify(progressi));
+  } catch (errore) {
+    console.warn("Impossibile salvare i progressi:", errore);
+  }
+}
+
+// ----- Funzioni di comodo sullo stato delle lezioni -----
+
+function isLezioneLetta(progressi, idLezione) {
+  return progressi.lezioniLette.includes(idLezione);
+}
+
+function isQuizSuperato(progressi, idLezione) {
+  return progressi.quizSuperati[idLezione] !== undefined;
+}
+
+// Una lezione è sbloccata se è la prima oppure se il quiz
+// della lezione precedente è stato superato.
+function isLezioneSbloccata(progressi, indice) {
+  if (indice === 0) {
+    return true;
+  }
+  const precedente = LEZIONI[indice - 1];
+  return isQuizSuperato(progressi, precedente.id);
+}
