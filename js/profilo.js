@@ -7,6 +7,9 @@ function mostraProfilo() {
   const info = avanzamentoLivello(progressi.xp);
 
   document.getElementById("nome-profilo").textContent = utenteCorrente();
+  document.getElementById("ruolo-profilo").textContent = isDocente()
+    ? "Account docente: puoi seguire le lezioni e in più creare test per i tuoi studenti."
+    : "Account studente";
 
   // Livello
   document.getElementById("livello-numero").textContent = info.attuale.numero;

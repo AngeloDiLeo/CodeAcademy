@@ -12,7 +12,8 @@ function aggiornaContatori() {
   const livello = calcolaLivello(progressi.xp);
 
   contenitore.innerHTML =
-    '<span class="contatore utente" title="Utente collegato">&#128100; ' + utenteCorrente() + "</span>" +
+    '<span class="contatore utente" title="Utente collegato">&#128100; ' + utenteCorrente() +
+    (isDocente() ? " &middot; Docente" : "") + "</span>" +
     '<span class="contatore" title="Giorni di studio consecutivi">&#128293; ' + streakAttuale(progressi) + "</span>" +
     '<span class="contatore" title="Livello ' + livello.numero + ": " + livello.nome + '">&#11088; ' + progressi.xp + " XP</span>";
 }

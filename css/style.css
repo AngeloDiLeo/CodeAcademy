@@ -96,7 +96,7 @@ a {
 }
 
 .contatore.utente {
-  max-width: 160px;
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -645,6 +645,18 @@ a {
 .opzione-ruolo input:focus-visible + span {
   outline: 2px solid var(--primario);
   outline-offset: 2px;
+}
+
+/* ===== Elementi visibili solo a un tipo di utente =====
+   La classe ruolo-studente / ruolo-docente viene messa da js/protezione.js */
+html:not(.ruolo-docente) .solo-docente,
+html:not(.ruolo-studente) .solo-studente {
+  display: none !important;
+}
+
+.ruolo-profilo {
+  margin-top: -8px;
+  color: var(--testo-chiaro);
 }
 
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
