@@ -9,6 +9,7 @@ const idLezione = Number(parametri.get("id"));
 const lezione = trovaLezione(idLezione);
 
 let bloccoCorrente = 0;
+let lezioneAperta = false; // diventa true solo se la lezione si può mostrare
 
 const elTitolo = document.getElementById("titolo-lezione");
 const elBlocco = document.getElementById("blocco");
@@ -118,6 +119,9 @@ bottoneAvanti.addEventListener("click", function () {
 
 // Frecce della tastiera per spostarsi tra i blocchi
 document.addEventListener("keydown", function (evento) {
+  if (!lezioneAperta) {
+    return; // pagina di errore: niente da sfogliare
+  }
   if (evento.key === "ArrowRight" && bloccoCorrente < lezione.blocchi.length - 1) {
     vaiAlBlocco(bloccoCorrente + 1);
   } else if (evento.key === "ArrowLeft" && bloccoCorrente > 0) {
@@ -141,5 +145,6 @@ if (!lezione) {
 } else {
   elTitolo.textContent = lezione.titolo;
   document.title = lezione.titolo + " - CodeAcademy";
+  lezioneAperta = true;
   vaiAlBlocco(0);
 }
