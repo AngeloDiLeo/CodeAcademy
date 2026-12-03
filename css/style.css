@@ -350,3 +350,25 @@ a {
   background: #fff5f5;
   color: #a51d1d;
 }
+
+/* ===== Risultato del quiz ===== */
+.risultato {
+  text-align: center;
+}
+
+.icona-risultato {
+  font-size: 3.5rem;
+}
+
+.punteggio {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.azioni-risultato {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
