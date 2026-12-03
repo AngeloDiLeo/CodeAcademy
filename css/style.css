@@ -372,3 +372,47 @@ a {
   gap: 12px;
   margin-top: 20px;
 }
+
+/* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
+@media (max-width: 768px) {
+  .barra {
+    padding: 12px 16px;
+  }
+
+  .contenitore {
+    padding: 16px 16px 40px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .blocco {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Nella home il bottone va sotto il testo della scheda */
+  .scheda-lezione {
+    flex-wrap: wrap;
+  }
+
+  .scheda-lezione .bottone {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Bottoni Avanti/Indietro a tutta larghezza */
+  .navigazione .bottone {
+    flex: 1;
+  }
+
+  .azioni-risultato .bottone {
+    width: 100%;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+}
