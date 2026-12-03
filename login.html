@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accedi - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-accesso">
+
+  <main class="scheda-accesso">
+    <div class="logo-accesso">Code<span>Academy</span></div>
+    <p class="sottotitolo">Impara Python giocando</p>
+
+    <!-- Schede per passare da "Accedi" a "Registrati" -->
+    <div class="schede-accesso">
+      <button id="scheda-login" class="scheda attiva">Accedi</button>
+      <button id="scheda-registrazione" class="scheda">Registrati</button>
+    </div>
+
+    <!-- Modulo di accesso -->
+    <form id="modulo-login" class="modulo">
+      <label for="login-utente">Nome utente</label>
+      <input type="text" id="login-utente" autocomplete="username" required>
+
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+
+      <p id="errore-login" class="messaggio-errore" hidden></p>
+      <button type="submit" class="bottone">Accedi</button>
+    </form>
+
+    <!-- Modulo di registrazione (nascosto all'inizio) -->
+    <form id="modulo-registrazione" class="modulo" hidden>
+      <label for="reg-utente">Nome utente</label>
+      <input type="text" id="reg-utente" autocomplete="username" required>
+      <small>Da 3 a 20 caratteri: lettere, numeri e trattino basso.</small>
+
+      <label for="reg-password">Password</label>
+      <input type="password" id="reg-password" autocomplete="new-password" required>
+      <small>Almeno 6 caratteri.</small>
+
+      <label for="reg-conferma">Ripeti la password</label>
+      <input type="password" id="reg-conferma" autocomplete="new-password" required>
+
+      <p id="errore-registrazione" class="messaggio-errore" hidden></p>
+      <button type="submit" class="bottone">Crea account</button>
+    </form>
+  </main>
+
+</body>
+</html>

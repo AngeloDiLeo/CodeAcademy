@@ -495,6 +495,106 @@ a {
   text-align: center;
 }
 
+/* ===== Login e registrazione ===== */
+.pagina-accesso {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: linear-gradient(160deg, var(--primario), var(--primario-scuro));
+}
+
+.scheda-accesso {
+  width: 100%;
+  max-width: 400px;
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 32px 28px;
+}
+
+.logo-accesso {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primario);
+}
+
+.logo-accesso span {
+  color: #e0a800;
+}
+
+.sottotitolo {
+  text-align: center;
+  margin: 4px 0 20px;
+  color: var(--testo-chiaro);
+}
+
+.schede-accesso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--bordo);
+}
+
+.scheda {
+  padding: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--testo-chiaro);
+  cursor: pointer;
+}
+
+.scheda.attiva {
+  color: var(--primario);
+  border-bottom-color: var(--primario);
+  font-weight: 600;
+}
+
+.modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modulo label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.modulo input {
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid var(--bordo);
+  border-radius: 8px;
+}
+
+.modulo input:focus {
+  outline: none;
+  border-color: var(--primario);
+}
+
+.modulo small {
+  color: var(--testo-chiaro);
+}
+
+.modulo .bottone {
+  margin-top: 16px;
+}
+
+.messaggio-errore {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #a51d1d;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {
