@@ -79,8 +79,9 @@ function segnaLezioneLetta() {
   if (!isLezioneLetta(progressi, lezione.id)) {
     progressi.lezioniLette.push(lezione.id);
     aggiungiXp(progressi, XP_LETTURA_LEZIONE, "Lezione letta");
-    salvaProgressi(progressi);
   }
+  registraAttivita(progressi); // conta per la streak di oggi
+  salvaProgressi(progressi);
 }
 
 function vaiAlBlocco(indice) {
