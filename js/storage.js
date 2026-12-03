@@ -5,7 +5,12 @@
 // queste due funzioni: caricaProgressi() e salvaProgressi().
 // =====================================================
 
-const CHIAVE_PROGRESSI = "codeacademy_progressi";
+// Ogni utente ha i suoi progressi, salvati con una chiave diversa
+// (es. "codeacademy_progressi_mario").
+function chiaveProgressi() {
+  const nome = utenteCorrente() || "ospite";
+  return "codeacademy_progressi_" + nome.toLowerCase();
+}
 
 // Progressi di un utente nuovo
 function progressiIniziali() {
@@ -23,7 +28,7 @@ function progressiIniziali() {
 function caricaProgressi() {
   const iniziali = progressiIniziali();
   try {
-    const testo = localStorage.getItem(CHIAVE_PROGRESSI);
+    const testo = localStorage.getItem(chiaveProgressi());
     if (testo) {
       // Uniamo i dati salvati con quelli iniziali, così
       // se in futuro aggiungiamo un campo nuovo non manca mai.
@@ -37,7 +42,7 @@ function caricaProgressi() {
 
 function salvaProgressi(progressi) {
   try {
-    localStorage.setItem(CHIAVE_PROGRESSI, JSON.stringify(progressi));
+    localStorage.setItem(chiaveProgressi(), JSON.stringify(progressi));
   } catch (errore) {
     console.warn("Impossibile salvare i progressi:", errore);
   }
