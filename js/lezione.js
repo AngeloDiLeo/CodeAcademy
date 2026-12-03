@@ -1,0 +1,117 @@
+// =====================================================
+// Pagina lezione: mostra un blocco alla volta e
+// permette di andare avanti e indietro.
+// =====================================================
+
+// Legge l'id della lezione dall'indirizzo (es. lezione.html?id=2)
+const parametri = new URLSearchParams(window.location.search);
+const idLezione = Number(parametri.get("id"));
+const lezione = trovaLezione(idLezione);
+
+let bloccoCorrente = 0;
+
+const elTitolo = document.getElementById("titolo-lezione");
+const elBlocco = document.getElementById("blocco");
+const elPallini = document.getElementById("pallini");
+const elRiempimento = document.getElementById("avanzamento-riempimento");
+const elAvanzamentoTesto = document.getElementById("avanzamento-testo");
+const bottoneIndietro = document.getElementById("bottone-indietro");
+const bottoneAvanti = document.getElementById("bottone-avanti");
+
+// Crea l'HTML di un singolo blocco
+function disegnaBlocco(blocco) {
+  elBlocco.innerHTML = "";
+  elBlocco.className = "blocco blocco-" + blocco.tipo;
+
+  const titolo = document.createElement("h2");
+  titolo.textContent = blocco.titolo;
+  elBlocco.appendChild(titolo);
+
+  const testo = document.createElement("p");
+  testo.textContent = blocco.contenuto;
+  elBlocco.appendChild(testo);
+
+  // I blocchi di tipo "codice" hanno anche un esempio
+  if (blocco.tipo === "codice") {
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.textContent = blocco.codice; // textContent evita problemi con < > e virgolette
+    pre.appendChild(code);
+    elBlocco.appendChild(pre);
+  }
+}
+
+// Crea i pallini, uno per blocco
+function disegnaPallini() {
+  elPallini.innerHTML = "";
+  lezione.blocchi.forEach(function (blocco, indice) {
+    const pallino = document.createElement("button");
+    pallino.className = "pallino";
+    pallino.title = "Blocco " + (indice + 1) + ": " + blocco.titolo;
+    if (indice === bloccoCorrente) {
+      pallino.classList.add("attivo");
+    } else if (indice < bloccoCorrente) {
+      pallino.classList.add("visto");
+    }
+    pallino.addEventListener("click", function () {
+      vaiAlBlocco(indice);
+    });
+    elPallini.appendChild(pallino);
+  });
+}
+
+function aggiornaAvanzamento() {
+  const totale = lezione.blocchi.length;
+  const percentuale = ((bloccoCorrente + 1) / totale) * 100;
+  elRiempimento.style.width = percentuale + "%";
+  elAvanzamentoTesto.textContent = "Blocco " + (bloccoCorrente + 1) + " di " + totale;
+}
+
+function aggiornaBottoni() {
+  const ultimo = bloccoCorrente === lezione.blocchi.length - 1;
+  bottoneIndietro.disabled = bloccoCorrente === 0;
+  bottoneAvanti.textContent = ultimo ? "Vai al quiz" : "Avanti";
+}
+
+function vaiAlBlocco(indice) {
+  bloccoCorrente = indice;
+  disegnaBlocco(lezione.blocchi[bloccoCorrente]);
+  disegnaPallini();
+  aggiornaAvanzamento();
+  aggiornaBottoni();
+}
+
+bottoneIndietro.addEventListener("click", function () {
+  if (bloccoCorrente > 0) {
+    vaiAlBlocco(bloccoCorrente - 1);
+  }
+});
+
+bottoneAvanti.addEventListener("click", function () {
+  if (bloccoCorrente < lezione.blocchi.length - 1) {
+    vaiAlBlocco(bloccoCorrente + 1);
+  } else {
+    window.location.href = "quiz.html?id=" + lezione.id;
+  }
+});
+
+// Frecce della tastiera per spostarsi tra i blocchi
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "ArrowRight" && bloccoCorrente < lezione.blocchi.length - 1) {
+    vaiAlBlocco(bloccoCorrente + 1);
+  } else if (evento.key === "ArrowLeft" && bloccoCorrente > 0) {
+    vaiAlBlocco(bloccoCorrente - 1);
+  }
+});
+
+// Avvio della pagina
+if (!lezione) {
+  elTitolo.textContent = "Lezione non trovata";
+  elBlocco.innerHTML = '<p>Questa lezione non esiste. <a href="index.html">Torna al percorso</a>.</p>';
+  document.querySelector(".navigazione").hidden = true;
+  document.querySelector(".avanzamento").hidden = true;
+} else {
+  elTitolo.textContent = lezione.titolo;
+  document.title = lezione.titolo + " - CodeAcademy";
+  vaiAlBlocco(0);
+}

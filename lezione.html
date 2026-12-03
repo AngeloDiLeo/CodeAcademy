@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lezione - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="profilo.html">Profilo</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <a href="index.html" class="torna">&larr; Torna al percorso</a>
+    <h1 id="titolo-lezione">Lezione</h1>
+
+    <!-- Barra di avanzamento dei blocchi -->
+    <div class="avanzamento">
+      <div class="avanzamento-barra"><div id="avanzamento-riempimento"></div></div>
+      <span id="avanzamento-testo"></span>
+    </div>
+
+    <!-- Qui viene mostrato un blocco alla volta -->
+    <section id="blocco" class="blocco"></section>
+
+    <!-- Pallini per saltare direttamente a un blocco -->
+    <div id="pallini" class="pallini"></div>
+
+    <div class="navigazione">
+      <button id="bottone-indietro" class="bottone secondario">Indietro</button>
+      <button id="bottone-avanti" class="bottone">Avanti</button>
+    </div>
+  </main>
+
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/lezione.js"></script>
+</body>
+</html>
