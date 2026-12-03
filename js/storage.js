@@ -11,7 +11,8 @@ const CHIAVE_PROGRESSI = "codeacademy_progressi";
 function progressiIniziali() {
   return {
     lezioniLette: [],   // id delle lezioni lette fino all'ultimo blocco
-    quizSuperati: {}    // id lezione -> miglior punteggio (es. { 1: 2 })
+    quizSuperati: {},   // id lezione -> miglior punteggio (es. { 1: 2 })
+    xp: 0               // punti esperienza totali
   };
 }
 
