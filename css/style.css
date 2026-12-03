@@ -437,3 +437,53 @@ a {
   background: #f3e8ff;
   color: #6b2fb3;
 }
+
+/* ===== Notifiche a comparsa ===== */
+.notifiche {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+}
+
+.notifica {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--testo);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  animation: entrata 0.3s ease-out;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.notifica.xp {
+  background: #8a6d00;
+}
+
+.notifica.livello {
+  background: var(--primario);
+}
+
+.notifica.badge {
+  background: #6b2fb3;
+}
+
+.notifica.in-uscita {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+@keyframes entrata {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
