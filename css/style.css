@@ -872,6 +872,15 @@ html:not(.ruolo-studente) .solo-studente {
   flex-shrink: 0;
 }
 
+.azioni-invio {
+  text-align: right;
+}
+
+.azioni-invio .messaggio-errore {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {

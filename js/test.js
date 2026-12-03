@@ -8,9 +8,14 @@
 // Struttura di un test:
 //   { codice, titolo, descrizione, docente, creatoIl,
 //     domande: [ { testo, opzioni: ["...", "..."], corretta: 0 } ] }
+//
+// Struttura di un invio (le risposte di uno studente):
+//   { id, codice, studente, risposte: [indici scelti],
+//     punteggio, totale, inviatoIl }
 // =====================================================
 
 const CHIAVE_TEST = "codeacademy_test";
+const CHIAVE_INVII = "codeacademy_invii";
 
 // Lettere e numeri usati per il codice del test (senza 0/O e 1/I per non confondersi)
 const CARATTERI_CODICE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -73,10 +78,57 @@ function creaTest(titolo, descrizione, domande) {
   return test;
 }
 
+// Elimina il test e anche le risposte che gli studenti avevano inviato
 function eliminaTest(codice) {
   const tutti = leggiTuttiITest();
   delete tutti[codice];
   salvaTuttiITest(tutti);
+  salvaInvii(leggiInvii().filter(function (invio) { return invio.codice !== codice; }));
+}
+
+// ----- Invii degli studenti -----
+
+function leggiInvii() {
+  return leggiDatiSalvati(CHIAVE_INVII, []);
+}
+
+function salvaInvii(invii) {
+  localStorage.setItem(CHIAVE_INVII, JSON.stringify(invii));
+}
+
+function inviiDelTest(codice) {
+  return leggiInvii().filter(function (invio) { return invio.codice === codice; });
+}
+
+// L'invio di uno studente per un certo test (o null se non l'ha ancora fatto)
+function invioDelloStudente(codice, nome) {
+  return leggiInvii().find(function (invio) {
+    return invio.codice === codice && invio.studente.toLowerCase() === nome.toLowerCase();
+  }) || null;
+}
+
+// Corregge le risposte e salva l'invio
+function registraInvio(test, risposte) {
+  let punteggio = 0;
+  test.domande.forEach(function (domanda, n) {
+    if (risposte[n] === domanda.corretta) {
+      punteggio++;
+    }
+  });
+
+  const invio = {
+    id: test.codice + "-" + Date.now(),
+    codice: test.codice,
+    studente: utenteCorrente(),
+    risposte: risposte,
+    punteggio: punteggio,
+    totale: test.domande.length,
+    inviatoIl: new Date().toISOString()
+  };
+  const invii = leggiInvii();
+  invii.push(invio);
+  salvaInvii(invii);
+  return invio;
 }
 
 // Data leggibile in italiano, es. "17/12/2026 10:30"

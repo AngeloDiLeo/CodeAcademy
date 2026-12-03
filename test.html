@@ -30,7 +30,14 @@
     <!-- Domande: vengono create da js/test-studente.js -->
     <form id="modulo-risposte">
       <div id="domande-test"></div>
+      <div id="azioni-invio" class="azioni-invio">
+        <p id="errore-invio" class="messaggio-errore" hidden></p>
+        <button type="submit" class="bottone">Invia le risposte</button>
+      </div>
     </form>
+
+    <!-- Esito dopo l'invio -->
+    <section id="esito-test" class="blocco risultato" hidden></section>
   </main>
 
   <script src="js/auth.js"></script>
