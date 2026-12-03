@@ -78,6 +78,7 @@ function segnaLezioneLetta() {
   const progressi = caricaProgressi();
   if (!isLezioneLetta(progressi, lezione.id)) {
     progressi.lezioniLette.push(lezione.id);
+    aggiungiXp(progressi, XP_LETTURA_LEZIONE, "Lezione letta");
     salvaProgressi(progressi);
   }
 }

@@ -102,14 +102,26 @@ bottoneVerifica.addEventListener("click", function () {
 // Percentuale minima di risposte giuste per superare il quiz
 const SOGLIA_SUPERAMENTO = 0.6;
 
-// Salva il punteggio se è il migliore ottenuto finora
+// Salva il punteggio se è il migliore ottenuto finora e assegna gli XP.
+// Gli XP si prendono una volta sola: la prima volta che si supera il quiz
+// e la prima volta che lo si completa senza errori.
+// Restituisce l'elenco dei premi ottenuti.
 function salvaRisultatoQuiz(punteggio) {
   const progressi = caricaProgressi();
-  const primaVolta = !isQuizSuperato(progressi, lezioneQuiz.id);
-  const migliore = progressi.quizSuperati[lezioneQuiz.id] || 0;
-  progressi.quizSuperati[lezioneQuiz.id] = Math.max(migliore, punteggio);
+  const totale = lezioneQuiz.quiz.length;
+  const migliorePrima = progressi.quizSuperati[lezioneQuiz.id];
+  const premi = [];
+
+  if (migliorePrima === undefined) {
+    premi.push(aggiungiXp(progressi, lezioneQuiz.xp, "Quiz superato"));
+  }
+  if (punteggio === totale && migliorePrima !== totale) {
+    premi.push(aggiungiXp(progressi, XP_QUIZ_PERFETTO, "Quiz perfetto"));
+  }
+
+  progressi.quizSuperati[lezioneQuiz.id] = Math.max(migliorePrima || 0, punteggio);
   salvaProgressi(progressi);
-  return primaVolta;
+  return premi;
 }
 
 function mostraRisultato() {
@@ -121,8 +133,9 @@ function mostraRisultato() {
   elRiempimentoQuiz.style.width = "100%";
   elAvanzamentoQuiz.textContent = "Quiz terminato";
 
+  let premi = [];
   if (superato) {
-    salvaRisultatoQuiz(risposteGiuste);
+    premi = salvaRisultatoQuiz(risposteGiuste);
   }
 
   // Cerca la lezione successiva per il bottone "Prossima lezione"
@@ -133,6 +146,14 @@ function mostraRisultato() {
     '<div class="icona-risultato">' + (superato ? "&#127881;" : "&#128170;") + "</div>" +
     "<h2>" + (superato ? "Quiz superato!" : "Quiz non superato") + "</h2>" +
     '<p class="punteggio">' + risposteGiuste + " / " + totale + " risposte corrette</p>";
+
+  // Riepilogo degli XP guadagnati con questo quiz
+  premi.forEach(function (premio) {
+    html += '<p class="premio">+' + premio.xp + " XP &middot; " + premio.motivo + "</p>";
+    if (premio.nuovoLivello) {
+      html += '<p class="premio livello">Nuovo livello: ' + premio.nuovoLivello.nome + "!</p>";
+    }
+  });
 
   if (!superato) {
     html += "<p>Ti servono almeno " + Math.ceil(totale * SOGLIA_SUPERAMENTO) +

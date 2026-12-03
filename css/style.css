@@ -416,3 +416,19 @@ a {
     font-size: 1.2rem;
   }
 }
+
+/* ===== XP guadagnati nel risultato ===== */
+.premio {
+  display: inline-block;
+  margin: 4px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #fff3bf;
+  color: #8a6d00;
+  font-weight: 600;
+}
+
+.premio.livello {
+  background: #e7efff;
+  color: var(--primario-scuro);
+}
