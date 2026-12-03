@@ -99,12 +99,57 @@ bottoneVerifica.addEventListener("click", function () {
   }
 });
 
-// Per ora mostra solo il punteggio (completata nel prossimo passo)
+// Percentuale minima di risposte giuste per superare il quiz
+const SOGLIA_SUPERAMENTO = 0.6;
+
+// Salva il punteggio se è il migliore ottenuto finora
+function salvaRisultatoQuiz(punteggio) {
+  const progressi = caricaProgressi();
+  const primaVolta = !isQuizSuperato(progressi, lezioneQuiz.id);
+  const migliore = progressi.quizSuperati[lezioneQuiz.id] || 0;
+  progressi.quizSuperati[lezioneQuiz.id] = Math.max(migliore, punteggio);
+  salvaProgressi(progressi);
+  return primaVolta;
+}
+
 function mostraRisultato() {
+  const totale = lezioneQuiz.quiz.length;
+  const superato = risposteGiuste / totale >= SOGLIA_SUPERAMENTO;
+
   elSchedaDomanda.hidden = true;
   elSchedaRisultato.hidden = false;
-  elSchedaRisultato.textContent =
-    "Hai risposto correttamente a " + risposteGiuste + " domande su " + lezioneQuiz.quiz.length + ".";
+  elRiempimentoQuiz.style.width = "100%";
+  elAvanzamentoQuiz.textContent = "Quiz terminato";
+
+  if (superato) {
+    salvaRisultatoQuiz(risposteGiuste);
+  }
+
+  // Cerca la lezione successiva per il bottone "Prossima lezione"
+  const indice = LEZIONI.indexOf(lezioneQuiz);
+  const prossima = LEZIONI[indice + 1];
+
+  let html =
+    '<div class="icona-risultato">' + (superato ? "&#127881;" : "&#128170;") + "</div>" +
+    "<h2>" + (superato ? "Quiz superato!" : "Quiz non superato") + "</h2>" +
+    '<p class="punteggio">' + risposteGiuste + " / " + totale + " risposte corrette</p>";
+
+  if (!superato) {
+    html += "<p>Ti servono almeno " + Math.ceil(totale * SOGLIA_SUPERAMENTO) +
+      " risposte giuste. Ripassa la lezione e riprova!</p>";
+  }
+
+  html += '<div class="azioni-risultato">';
+  html += '<a class="bottone secondario" href="quiz.html?id=' + lezioneQuiz.id + '">Riprova</a>';
+  if (superato && prossima) {
+    html += '<a class="bottone" href="lezione.html?id=' + prossima.id + '">Prossima lezione</a>';
+  } else if (!superato) {
+    html += '<a class="bottone" href="lezione.html?id=' + lezioneQuiz.id + '">Ripassa la lezione</a>';
+  }
+  html += '<a class="bottone secondario" href="index.html">Torna al percorso</a>';
+  html += "</div>";
+
+  elSchedaRisultato.innerHTML = html;
 }
 
 // Avvio della pagina
