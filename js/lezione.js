@@ -73,12 +73,24 @@ function aggiornaBottoni() {
   bottoneAvanti.textContent = ultimo ? "Vai al quiz" : "Avanti";
 }
 
+// Quando l'utente arriva all'ultimo blocco la lezione risulta letta
+function segnaLezioneLetta() {
+  const progressi = caricaProgressi();
+  if (!isLezioneLetta(progressi, lezione.id)) {
+    progressi.lezioniLette.push(lezione.id);
+    salvaProgressi(progressi);
+  }
+}
+
 function vaiAlBlocco(indice) {
   bloccoCorrente = indice;
   disegnaBlocco(lezione.blocchi[bloccoCorrente]);
   disegnaPallini();
   aggiornaAvanzamento();
   aggiornaBottoni();
+  if (bloccoCorrente === lezione.blocchi.length - 1) {
+    segnaLezioneLetta();
+  }
 }
 
 bottoneIndietro.addEventListener("click", function () {
@@ -104,12 +116,19 @@ document.addEventListener("keydown", function (evento) {
   }
 });
 
-// Avvio della pagina
-if (!lezione) {
-  elTitolo.textContent = "Lezione non trovata";
-  elBlocco.innerHTML = '<p>Questa lezione non esiste. <a href="index.html">Torna al percorso</a>.</p>';
+// Mostra un messaggio al posto della lezione
+function mostraErrore(titolo, messaggio) {
+  elTitolo.textContent = titolo;
+  elBlocco.innerHTML = "<p>" + messaggio + ' <a href="index.html">Torna al percorso</a>.</p>';
   document.querySelector(".navigazione").hidden = true;
   document.querySelector(".avanzamento").hidden = true;
+}
+
+// Avvio della pagina
+if (!lezione) {
+  mostraErrore("Lezione non trovata", "Questa lezione non esiste.");
+} else if (!isLezioneSbloccata(caricaProgressi(), LEZIONI.indexOf(lezione))) {
+  mostraErrore("Lezione bloccata", "Supera il quiz della lezione precedente per sbloccarla.");
 } else {
   elTitolo.textContent = lezione.titolo;
   document.title = lezione.titolo + " - CodeAcademy";
