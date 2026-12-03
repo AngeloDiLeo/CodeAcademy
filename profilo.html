@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profilo - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="profilo.html" class="attivo">Profilo</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <h1>Il tuo profilo</h1>
+
+    <!-- Livello e barra degli XP -->
+    <section class="blocco scheda-livello">
+      <div class="livello-numero" id="livello-numero">1</div>
+      <div class="livello-info">
+        <h2 id="livello-nome">Principiante</h2>
+        <div class="avanzamento-barra"><div id="livello-riempimento" class="riempimento-xp"></div></div>
+        <p id="livello-testo"></p>
+      </div>
+    </section>
+
+    <!-- Numeri principali -->
+    <section class="statistiche">
+      <div class="statistica">
+        <span class="valore" id="stat-xp">0</span>
+        <span class="etichetta">XP totali</span>
+      </div>
+      <div class="statistica">
+        <span class="valore" id="stat-streak">0</span>
+        <span class="etichetta">Giorni di streak</span>
+      </div>
+      <div class="statistica">
+        <span class="valore" id="stat-record">0</span>
+        <span class="etichetta">Record streak</span>
+      </div>
+      <div class="statistica">
+        <span class="valore" id="stat-lezioni">0</span>
+        <span class="etichetta">Quiz superati</span>
+      </div>
+    </section>
+
+    <h2>Badge</h2>
+    <section id="elenco-badge" class="griglia-badge"></section>
+
+    <p class="azzera">
+      <button id="bottone-azzera" class="bottone secondario">Azzera progressi</button>
+    </p>
+  </main>
+
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/profilo.js"></script>
+</body>
+</html>
