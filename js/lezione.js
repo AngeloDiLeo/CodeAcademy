@@ -81,6 +81,7 @@ function segnaLezioneLetta() {
     aggiungiXp(progressi, XP_LETTURA_LEZIONE, "Lezione letta");
   }
   registraAttivita(progressi); // conta per la streak di oggi
+  controllaBadge(progressi);
   salvaProgressi(progressi);
 }
 
