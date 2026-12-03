@@ -48,4 +48,5 @@ function mostraElencoLezioni() {
   });
 }
 
+document.getElementById("nome-benvenuto").textContent = utenteCorrente();
 mostraElencoLezioni();
