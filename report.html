@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report del test - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="docente.html" class="solo-docente attivo">Area docente</a>
+      <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <a href="docente.html" class="torna">&larr; Torna all'area docente</a>
+    <h1 id="titolo-report">Report</h1>
+
+    <!-- Numeri principali -->
+    <section class="statistiche">
+      <div class="statistica"><span class="valore" id="stat-invii">0</span><span class="etichetta">Invii</span></div>
+      <div class="statistica"><span class="valore" id="stat-media">-</span><span class="etichetta">Punteggio medio</span></div>
+      <div class="statistica"><span class="valore" id="stat-percentuale">-</span><span class="etichetta">Risposte giuste</span></div>
+      <div class="statistica"><span class="valore" id="stat-migliore">-</span><span class="etichetta">Punteggio migliore</span></div>
+    </section>
+
+    <h2>Risultati per domanda</h2>
+    <section id="report-domande" class="report-domande"></section>
+
+    <h2>Invii degli studenti</h2>
+    <div class="tabella-scorrevole">
+      <table class="tabella-invii">
+        <thead>
+          <tr><th>Studente</th><th>Punteggio</th><th>Inviato il</th><th></th></tr>
+        </thead>
+        <tbody id="righe-invii"></tbody>
+      </table>
+    </div>
+    <p id="nessun-invio" class="vuoto" hidden>Nessuno studente ha ancora inviato questo test. Condividi il link dall'area docente.</p>
+
+    <!-- Risposte del singolo studente -->
+    <section id="dettaglio-invio" class="blocco dettaglio-invio" hidden></section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/test.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

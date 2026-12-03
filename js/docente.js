@@ -68,6 +68,12 @@ function mostraElencoTest() {
     });
     azioni.appendChild(bottoneCopia);
 
+    const numeroInvii = inviiDelTest(test.codice).length;
+    const report = creaElemento("a", "bottone piccolo", "Report (" + numeroInvii + ")");
+    report.href = "report.html?codice=" + test.codice;
+    report.title = numeroInvii + (numeroInvii === 1 ? " studente ha" : " studenti hanno") + " inviato le risposte";
+    azioni.appendChild(report);
+
     const anteprima = creaElemento("a", "bottone secondario piccolo", "Anteprima");
     anteprima.href = "test.html?codice=" + test.codice;
     azioni.appendChild(anteprima);

@@ -881,6 +881,113 @@ html:not(.ruolo-studente) .solo-studente {
   text-align: left;
 }
 
+/* ===== Report del test ===== */
+.report-domande {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.report-domanda {
+  min-height: 0;
+}
+
+.report-domanda h3 {
+  margin-top: 0;
+}
+
+.percentuale-giuste {
+  margin-top: -6px;
+  color: var(--testo-chiaro);
+}
+
+.barra-risposta {
+  display: grid;
+  grid-template-columns: minmax(120px, 2fr) 3fr 32px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+.barra-risposta.corretta .etichetta-risposta {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.barra-fondo {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--sfondo);
+  overflow: hidden;
+}
+
+.barra-riempimento {
+  height: 100%;
+  background: var(--bordo);
+}
+
+.barra-risposta.corretta .barra-riempimento {
+  background: var(--verde);
+}
+
+.conteggio {
+  text-align: right;
+  color: var(--testo-chiaro);
+}
+
+.tabella-scorrevole {
+  overflow-x: auto;
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+}
+
+.tabella-invii {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabella-invii th,
+.tabella-invii td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordo);
+  white-space: nowrap;
+}
+
+.tabella-invii th {
+  font-size: 0.85rem;
+  color: var(--testo-chiaro);
+}
+
+.tabella-invii tr:last-child td {
+  border-bottom: none;
+}
+
+.dettaglio-invio {
+  margin-top: 24px;
+  min-height: 0;
+}
+
+.risposta-studente {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 5px solid var(--verde);
+  background: #ebfbee;
+}
+
+.risposta-studente.sbagliata {
+  border-left-color: var(--rosso);
+  background: #fff5f5;
+}
+
+.risposta-studente p {
+  margin: 4px 0 0;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {
