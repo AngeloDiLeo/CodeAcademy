@@ -659,6 +659,148 @@ html:not(.ruolo-studente) .solo-studente {
   color: var(--testo-chiaro);
 }
 
+/* ===== Area docente ===== */
+.intestazione-sezione {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.elenco-test {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.scheda-test {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 20px;
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  border-left: 6px solid var(--giallo);
+}
+
+.scheda-test .info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.scheda-test h3 {
+  margin: 0 0 4px;
+}
+
+.scheda-test p {
+  margin: 0 0 4px;
+  color: var(--testo-chiaro);
+}
+
+.scheda-test .dettagli {
+  font-size: 0.85rem;
+}
+
+.azioni-test {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bottone.piccolo {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.vuoto {
+  color: var(--testo-chiaro);
+  font-style: italic;
+}
+
+.aiuto {
+  margin: 0 0 8px;
+  color: var(--testo-chiaro);
+  font-size: 0.9rem;
+}
+
+.modulo textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid var(--bordo);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.modulo textarea:focus {
+  outline: none;
+  border-color: var(--primario);
+}
+
+.crea-test h3 {
+  margin: 20px 0 4px;
+}
+
+.domanda-modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 2px solid var(--bordo);
+  border-radius: 10px;
+  background: var(--sfondo);
+}
+
+.domanda-testata {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rimuovi-domanda {
+  border: none;
+  background: none;
+  color: var(--rosso);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.modulo .riga-opzione {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: normal;
+}
+
+.modulo .riga-opzione input[type=radio] {
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--verde);
+}
+
+.riga-opzione .testo-opzione {
+  flex: 1;
+  min-width: 0;
+}
+
+#bottone-aggiungi-domanda {
+  align-self: flex-start;
+}
+
+.azioni-modulo {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {
