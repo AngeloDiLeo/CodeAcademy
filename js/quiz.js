@@ -186,9 +186,16 @@ function mostraRisultato() {
 }
 
 // Avvio della pagina
+function mostraErroreQuiz(titolo, messaggio) {
+  elTitoloQuiz.textContent = titolo;
+  elSchedaDomanda.innerHTML = "<p>" + messaggio + ' <a href="index.html">Torna al percorso</a>.</p>';
+  document.querySelector(".avanzamento").hidden = true;
+}
+
 if (!lezioneQuiz) {
-  elTitoloQuiz.textContent = "Quiz non trovato";
-  elSchedaDomanda.innerHTML = '<p>Questo quiz non esiste. <a href="index.html">Torna al percorso</a>.</p>';
+  mostraErroreQuiz("Quiz non trovato", "Questo quiz non esiste.");
+} else if (!isLezioneSbloccata(caricaProgressi(), LEZIONI.indexOf(lezioneQuiz))) {
+  mostraErroreQuiz("Quiz bloccato", "Supera prima il quiz della lezione precedente.");
 } else {
   elTitoloQuiz.textContent = "Quiz: " + lezioneQuiz.titolo;
   document.title = "Quiz " + lezioneQuiz.titolo + " - CodeAcademy";
