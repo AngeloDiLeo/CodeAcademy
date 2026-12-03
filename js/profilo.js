@@ -41,6 +41,7 @@ document.getElementById("bottone-azzera").addEventListener("click", function () 
   if (confirm("Vuoi davvero cancellare tutti i progressi?")) {
     salvaProgressi(progressiIniziali());
     mostraProfilo();
+    aggiornaContatori();
   }
 });
 
