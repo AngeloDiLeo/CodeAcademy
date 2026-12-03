@@ -6,6 +6,8 @@ function mostraProfilo() {
   const progressi = caricaProgressi();
   const info = avanzamentoLivello(progressi.xp);
 
+  document.getElementById("nome-profilo").textContent = utenteCorrente();
+
   // Livello
   document.getElementById("livello-numero").textContent = info.attuale.numero;
   document.getElementById("livello-nome").textContent = info.attuale.nome;

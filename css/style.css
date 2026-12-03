@@ -95,6 +95,12 @@ a {
   white-space: nowrap;
 }
 
+.contatore.utente {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ===== Home ===== */
 .benvenuto {
   background: var(--carta);
