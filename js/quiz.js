@@ -1,0 +1,119 @@
+// =====================================================
+// Quiz: una domanda alla volta con feedback immediato.
+// =====================================================
+
+const parametriQuiz = new URLSearchParams(window.location.search);
+const lezioneQuiz = trovaLezione(Number(parametriQuiz.get("id")));
+
+let domandaCorrente = 0;
+let rispostaScelta = null;   // indice dell'opzione selezionata
+let risposteGiuste = 0;
+let verificata = false;      // true dopo aver premuto "Verifica"
+
+const elTitoloQuiz = document.getElementById("titolo-quiz");
+const elTestoDomanda = document.getElementById("testo-domanda");
+const elOpzioni = document.getElementById("opzioni");
+const elFeedback = document.getElementById("feedback");
+const elSchedaDomanda = document.getElementById("scheda-domanda");
+const elSchedaRisultato = document.getElementById("scheda-risultato");
+const elRiempimentoQuiz = document.getElementById("avanzamento-riempimento");
+const elAvanzamentoQuiz = document.getElementById("avanzamento-testo");
+const bottoneVerifica = document.getElementById("bottone-verifica");
+
+function mostraDomanda() {
+  const domanda = lezioneQuiz.quiz[domandaCorrente];
+  const totale = lezioneQuiz.quiz.length;
+
+  rispostaScelta = null;
+  verificata = false;
+
+  elTestoDomanda.textContent = domanda.domanda;
+  elFeedback.hidden = true;
+  bottoneVerifica.disabled = true;
+  bottoneVerifica.textContent = "Verifica";
+
+  elRiempimentoQuiz.style.width = (domandaCorrente / totale) * 100 + "%";
+  elAvanzamentoQuiz.textContent = "Domanda " + (domandaCorrente + 1) + " di " + totale;
+
+  // Un bottone per ogni opzione di risposta
+  elOpzioni.innerHTML = "";
+  domanda.opzioni.forEach(function (opzione, indice) {
+    const bottone = document.createElement("button");
+    bottone.className = "opzione";
+    bottone.textContent = opzione;
+    bottone.addEventListener("click", function () {
+      scegliOpzione(indice);
+    });
+    elOpzioni.appendChild(bottone);
+  });
+}
+
+function scegliOpzione(indice) {
+  if (verificata) {
+    return; // dopo la verifica non si può più cambiare risposta
+  }
+  rispostaScelta = indice;
+  const bottoni = elOpzioni.querySelectorAll(".opzione");
+  bottoni.forEach(function (bottone, i) {
+    bottone.classList.toggle("selezionata", i === indice);
+  });
+  bottoneVerifica.disabled = false;
+}
+
+function verificaRisposta() {
+  const domanda = lezioneQuiz.quiz[domandaCorrente];
+  const giusta = rispostaScelta === domanda.corretta;
+  verificata = true;
+
+  if (giusta) {
+    risposteGiuste++;
+  }
+
+  // Colora la risposta giusta in verde e quella sbagliata in rosso
+  const bottoni = elOpzioni.querySelectorAll(".opzione");
+  bottoni.forEach(function (bottone, i) {
+    bottone.disabled = true;
+    if (i === domanda.corretta) {
+      bottone.classList.add("giusta");
+    } else if (i === rispostaScelta) {
+      bottone.classList.add("sbagliata");
+    }
+  });
+
+  elFeedback.hidden = false;
+  elFeedback.className = "feedback " + (giusta ? "positivo" : "negativo");
+  elFeedback.textContent = (giusta ? "Esatto! " : "Sbagliato. ") + domanda.spiegazione;
+
+  const ultima = domandaCorrente === lezioneQuiz.quiz.length - 1;
+  bottoneVerifica.textContent = ultima ? "Vedi risultato" : "Prossima domanda";
+}
+
+bottoneVerifica.addEventListener("click", function () {
+  if (!verificata) {
+    verificaRisposta();
+  } else if (domandaCorrente < lezioneQuiz.quiz.length - 1) {
+    domandaCorrente++;
+    mostraDomanda();
+  } else {
+    mostraRisultato();
+  }
+});
+
+// Per ora mostra solo il punteggio (completata nel prossimo passo)
+function mostraRisultato() {
+  elSchedaDomanda.hidden = true;
+  elSchedaRisultato.hidden = false;
+  elSchedaRisultato.textContent =
+    "Hai risposto correttamente a " + risposteGiuste + " domande su " + lezioneQuiz.quiz.length + ".";
+}
+
+// Avvio della pagina
+if (!lezioneQuiz) {
+  elTitoloQuiz.textContent = "Quiz non trovato";
+  elSchedaDomanda.innerHTML = '<p>Questo quiz non esiste. <a href="index.html">Torna al percorso</a>.</p>';
+} else {
+  elTitoloQuiz.textContent = "Quiz: " + lezioneQuiz.titolo;
+  document.title = "Quiz " + lezioneQuiz.titolo + " - CodeAcademy";
+  document.getElementById("link-lezione").href = "lezione.html?id=" + lezioneQuiz.id;
+  mostraDomanda();
+}
