@@ -1,0 +1,123 @@
+/* ===== Colori e misure usati in tutto il sito ===== */
+:root {
+  --primario: #3b6fd8;
+  --primario-scuro: #2a52a8;
+  --giallo: #ffd43b;
+  --verde: #2f9e44;
+  --rosso: #e03131;
+  --sfondo: #f4f6fb;
+  --carta: #ffffff;
+  --testo: #1f2430;
+  --testo-chiaro: #5c6475;
+  --bordo: #dde2ec;
+  --raggio: 12px;
+  --ombra: 0 2px 8px rgba(20, 30, 60, 0.08);
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--primario);
+}
+
+.contenitore {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ===== Barra in alto ===== */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--primario);
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--giallo);
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.menu a:hover,
+.menu a.attivo {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Home ===== */
+.benvenuto {
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.benvenuto h1 {
+  margin-top: 0;
+}
+
+/* ===== Bottoni ===== */
+.bottone {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primario);
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottone:hover {
+  background: var(--primario-scuro);
+}
+
+.bottone:disabled {
+  background: var(--bordo);
+  color: var(--testo-chiaro);
+  cursor: not-allowed;
+}
+
+.bottone.secondario {
+  background: var(--carta);
+  color: var(--primario);
+  border: 2px solid var(--primario);
+}
