@@ -105,7 +105,7 @@ const SOGLIA_SUPERAMENTO = 0.6;
 // Salva il punteggio se è il migliore ottenuto finora e assegna gli XP.
 // Gli XP si prendono una volta sola: la prima volta che si supera il quiz
 // e la prima volta che lo si completa senza errori.
-// Restituisce l'elenco dei premi ottenuti.
+// Restituisce gli XP ottenuti (premi) e i badge appena sbloccati.
 function salvaRisultatoQuiz(punteggio) {
   const progressi = caricaProgressi();
   const totale = lezioneQuiz.quiz.length;
@@ -125,8 +125,9 @@ function salvaRisultatoQuiz(punteggio) {
   }
 
   progressi.quizSuperati[lezioneQuiz.id] = Math.max(migliorePrima || 0, punteggio);
+  const nuoviBadge = controllaBadge(progressi);
   salvaProgressi(progressi);
-  return premi;
+  return { premi: premi, badge: nuoviBadge };
 }
 
 function mostraRisultato() {
@@ -138,9 +139,9 @@ function mostraRisultato() {
   elRiempimentoQuiz.style.width = "100%";
   elAvanzamentoQuiz.textContent = "Quiz terminato";
 
-  let premi = [];
+  let ricompense = { premi: [], badge: [] };
   if (superato) {
-    premi = salvaRisultatoQuiz(risposteGiuste);
+    ricompense = salvaRisultatoQuiz(risposteGiuste);
   }
 
   // Cerca la lezione successiva per il bottone "Prossima lezione"
@@ -153,11 +154,16 @@ function mostraRisultato() {
     '<p class="punteggio">' + risposteGiuste + " / " + totale + " risposte corrette</p>";
 
   // Riepilogo degli XP guadagnati con questo quiz
-  premi.forEach(function (premio) {
+  ricompense.premi.forEach(function (premio) {
     html += '<p class="premio">+' + premio.xp + " XP &middot; " + premio.motivo + "</p>";
     if (premio.nuovoLivello) {
       html += '<p class="premio livello">Nuovo livello: ' + premio.nuovoLivello.nome + "!</p>";
     }
+  });
+
+  // Badge sbloccati con questo quiz
+  ricompense.badge.forEach(function (badge) {
+    html += '<p class="premio badge-nuovo">' + badge.icona + " Nuovo badge: " + badge.nome + "</p>";
   });
 
   if (!superato) {

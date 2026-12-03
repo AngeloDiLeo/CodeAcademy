@@ -432,3 +432,8 @@ a {
   background: #e7efff;
   color: var(--primario-scuro);
 }
+
+.premio.badge-nuovo {
+  background: #f3e8ff;
+  color: #6b2fb3;
+}
