@@ -50,7 +50,28 @@ function mostraElencoTest() {
       " · creato il " + formattaData(test.creatoIl) + " · codice " + test.codice);
     info.appendChild(dettagli);
 
+    // Link da mandare agli studenti (RF-05): apre direttamente il test
+    const link = linkDelTest(test.codice);
+    const campoLink = creaElemento("input", "link-test");
+    campoLink.type = "text";
+    campoLink.readOnly = true;
+    campoLink.value = link;
+    campoLink.setAttribute("aria-label", "Link del test");
+    campoLink.addEventListener("focus", function () { campoLink.select(); });
+    info.appendChild(campoLink);
+
     const azioni = creaElemento("div", "azioni-test");
+
+    const bottoneCopia = creaElemento("button", "bottone piccolo", "Copia link");
+    bottoneCopia.addEventListener("click", function () {
+      copiaLink(link, bottoneCopia);
+    });
+    azioni.appendChild(bottoneCopia);
+
+    const anteprima = creaElemento("a", "bottone secondario piccolo", "Anteprima");
+    anteprima.href = "test.html?codice=" + test.codice;
+    azioni.appendChild(anteprima);
+
     const bottoneElimina = creaElemento("button", "bottone secondario piccolo", "Elimina");
     bottoneElimina.addEventListener("click", function () {
       if (confirm("Eliminare il test \"" + test.titolo + "\"?")) {
@@ -64,6 +85,26 @@ function mostraElencoTest() {
     scheda.appendChild(azioni);
     elElencoTest.appendChild(scheda);
   });
+}
+
+// Indirizzo completo del test, da condividere fuori dal sito
+function linkDelTest(codice) {
+  return new URL("test.html?codice=" + codice, window.location.href).href;
+}
+
+// Copia il link negli appunti; se il browser non lo permette lo mostra da copiare a mano
+function copiaLink(link, bottone) {
+  function confermaCopia() {
+    bottone.textContent = "Link copiato!";
+    setTimeout(function () { bottone.textContent = "Copia link"; }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(confermaCopia, function () {
+      prompt("Copia questo link e invialo agli studenti:", link);
+    });
+  } else {
+    prompt("Copia questo link e invialo agli studenti:", link);
+  }
 }
 
 // ----- Modulo di creazione -----

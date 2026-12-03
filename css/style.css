@@ -801,6 +801,77 @@ html:not(.ruolo-studente) .solo-studente {
   gap: 12px;
 }
 
+.link-test {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px dashed var(--bordo);
+  border-radius: 6px;
+  background: var(--sfondo);
+  color: var(--testo-chiaro);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+.avviso-accesso {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff3bf;
+  color: #8a6d00;
+  text-align: center;
+}
+
+/* ===== Pagina del test ===== */
+.testata-test p {
+  color: var(--testo-chiaro);
+}
+
+.anteprima-test {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #e7efff;
+  color: var(--primario-scuro);
+}
+
+.domanda-test {
+  margin-bottom: 16px;
+}
+
+.domanda-test h2 {
+  font-size: 1.1rem;
+}
+
+.domanda-test .numero {
+  color: var(--primario);
+}
+
+.risposta-test {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 2px solid var(--bordo);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.risposta-test:hover {
+  border-color: var(--primario);
+}
+
+.risposta-test:has(input:checked) {
+  border-color: var(--primario);
+  background: #e7efff;
+}
+
+.risposta-test input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 /* ===== Responsive: tablet e schermi piccoli (RNF-07) ===== */
 @media (max-width: 768px) {
   .barra {

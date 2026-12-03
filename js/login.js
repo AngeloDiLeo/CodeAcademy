@@ -3,9 +3,27 @@
 // "Accedi" e "Registrati".
 // =====================================================
 
-// Se l'utente è già collegato va direttamente alle lezioni
+// Pagina da aprire dopo l'accesso: quella indicata in ?ritorno=
+// (es. il link di un test) oppure le lezioni.
+// Si accettano solo pagine del sito, mai indirizzi esterni.
+function paginaDopoAccesso() {
+  const ritorno = new URLSearchParams(window.location.search).get("ritorno");
+  if (ritorno && /^[a-z-]+\.html(\?[A-Za-z0-9=&_-]*)?$/.test(ritorno)) {
+    return ritorno;
+  }
+  return "index.html";
+}
+
+// Se l'utente è già collegato va direttamente alla pagina giusta
 if (utenteCorrente()) {
-  window.location.replace("index.html");
+  window.location.replace(paginaDopoAccesso());
+}
+
+// Chi arriva dal link di un test vede un messaggio di spiegazione
+if (paginaDopoAccesso().startsWith("test.html")) {
+  const avviso = document.getElementById("avviso-accesso");
+  avviso.textContent = "Accedi o registrati per svolgere il test che ti è stato inviato.";
+  avviso.hidden = false;
 }
 
 const schedaLogin = document.getElementById("scheda-login");
@@ -39,7 +57,7 @@ moduloLogin.addEventListener("submit", async function (evento) {
 
   const risultato = await accedi(nome, password);
   if (risultato.ok) {
-    window.location.href = "index.html";
+    window.location.href = paginaDopoAccesso();
   } else {
     mostraErrore("errore-login", risultato.errore);
   }
@@ -60,7 +78,7 @@ moduloRegistrazione.addEventListener("submit", async function (evento) {
   const ruolo = document.querySelector('input[name="ruolo"]:checked').value;
   const risultato = await registraUtente(nome, password, ruolo);
   if (risultato.ok) {
-    window.location.href = "index.html";
+    window.location.href = paginaDopoAccesso();
   } else {
     mostraErrore("errore-registrazione", risultato.errore);
   }

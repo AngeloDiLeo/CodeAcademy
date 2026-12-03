@@ -5,8 +5,10 @@
 // =====================================================
 
 if (!utenteCorrente()) {
-  // replace: così il tasto "Indietro" non riporta alla pagina protetta
-  window.location.replace("login.html");
+  // Dopo l'accesso si torna alla pagina richiesta (es. il link di un test).
+  // replace: così il tasto "Indietro" non riporta alla pagina protetta.
+  const paginaRichiesta = window.location.pathname.split("/").pop() + window.location.search;
+  window.location.replace("login.html?ritorno=" + encodeURIComponent(paginaRichiesta));
 } else {
   // Classe "ruolo-studente" o "ruolo-docente" sulla pagina: il CSS la usa
   // per mostrare solo i link e i bottoni adatti a quel tipo di utente
