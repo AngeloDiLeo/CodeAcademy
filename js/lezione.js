@@ -88,6 +88,7 @@ function segnaLezioneLetta() {
   const nuoviBadge = controllaBadge(progressi);
   salvaProgressi(progressi);
   notificaRicompense(premi, nuoviBadge);
+  aggiornaContatori();
 }
 
 function vaiAlBlocco(indice) {
