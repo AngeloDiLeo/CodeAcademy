@@ -119,6 +119,11 @@ function salvaRisultatoQuiz(punteggio) {
     premi.push(aggiungiXp(progressi, XP_QUIZ_PERFETTO, "Quiz perfetto"));
   }
 
+  const premioStreak = registraAttivita(progressi);
+  if (premioStreak) {
+    premi.push(premioStreak);
+  }
+
   progressi.quizSuperati[lezioneQuiz.id] = Math.max(migliorePrima || 0, punteggio);
   salvaProgressi(progressi);
   return premi;

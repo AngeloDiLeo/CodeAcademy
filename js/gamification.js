@@ -59,3 +59,54 @@ function aggiungiXp(progressi, quantita, motivo) {
     nuovoLivello: livelloDopo.numero > livelloPrima.numero ? livelloDopo : null
   };
 }
+
+// =====================================================
+// Streak giornaliera: giorni consecutivi in cui l'utente
+// ha studiato (letto una lezione o completato un quiz).
+// =====================================================
+
+const XP_STREAK_GIORNALIERA = 5; // bonus per ogni nuovo giorno di studio
+
+// Data nel formato "AAAA-MM-GG" usando l'ora locale
+function dataInTesto(data) {
+  const mese = String(data.getMonth() + 1).padStart(2, "0");
+  const giorno = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mese + "-" + giorno;
+}
+
+function oggi() {
+  return dataInTesto(new Date());
+}
+
+function ieri() {
+  const data = new Date();
+  data.setDate(data.getDate() - 1);
+  return dataInTesto(data);
+}
+
+// Da chiamare ogni volta che l'utente fa un'attività.
+// Restituisce un premio solo il primo giorno di attività della giornata.
+function registraAttivita(progressi) {
+  if (progressi.ultimoGiornoAttivo === oggi()) {
+    return null; // oggi ha già studiato: la streak è già contata
+  }
+
+  if (progressi.ultimoGiornoAttivo === ieri()) {
+    progressi.streak += 1;      // giorno consecutivo
+  } else {
+    progressi.streak = 1;       // streak interrotta: si riparte
+  }
+  progressi.ultimoGiornoAttivo = oggi();
+  progressi.recordStreak = Math.max(progressi.recordStreak, progressi.streak);
+
+  return aggiungiXp(progressi, XP_STREAK_GIORNALIERA, "Streak di " + progressi.streak + (progressi.streak === 1 ? " giorno" : " giorni"));
+}
+
+// Streak da mostrare: se l'ultimo giorno attivo è prima di ieri
+// la serie è ormai interrotta, quindi vale 0.
+function streakAttuale(progressi) {
+  if (progressi.ultimoGiornoAttivo === oggi() || progressi.ultimoGiornoAttivo === ieri()) {
+    return progressi.streak;
+  }
+  return 0;
+}

@@ -12,7 +12,10 @@ function progressiIniziali() {
   return {
     lezioniLette: [],   // id delle lezioni lette fino all'ultimo blocco
     quizSuperati: {},   // id lezione -> miglior punteggio (es. { 1: 2 })
-    xp: 0               // punti esperienza totali
+    xp: 0,              // punti esperienza totali
+    streak: 0,          // giorni consecutivi di studio
+    recordStreak: 0,    // streak più lunga di sempre
+    ultimoGiornoAttivo: null  // data "AAAA-MM-GG" dell'ultima attività
   };
 }
 
