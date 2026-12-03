@@ -182,6 +182,7 @@ function mostraRisultato() {
   html += "</div>";
 
   elSchedaRisultato.innerHTML = html;
+  aggiornaContatori();
 }
 
 // Avvio della pagina
