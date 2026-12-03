@@ -76,13 +76,18 @@ function aggiornaBottoni() {
 // Quando l'utente arriva all'ultimo blocco la lezione risulta letta
 function segnaLezioneLetta() {
   const progressi = caricaProgressi();
+  const premi = [];
   if (!isLezioneLetta(progressi, lezione.id)) {
     progressi.lezioniLette.push(lezione.id);
-    aggiungiXp(progressi, XP_LETTURA_LEZIONE, "Lezione letta");
+    premi.push(aggiungiXp(progressi, XP_LETTURA_LEZIONE, "Lezione letta"));
   }
-  registraAttivita(progressi); // conta per la streak di oggi
-  controllaBadge(progressi);
+  const premioStreak = registraAttivita(progressi); // conta per la streak di oggi
+  if (premioStreak) {
+    premi.push(premioStreak);
+  }
+  const nuoviBadge = controllaBadge(progressi);
   salvaProgressi(progressi);
+  notificaRicompense(premi, nuoviBadge);
 }
 
 function vaiAlBlocco(indice) {
