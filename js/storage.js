@@ -15,7 +15,8 @@ function progressiIniziali() {
     xp: 0,              // punti esperienza totali
     streak: 0,          // giorni consecutivi di studio
     recordStreak: 0,    // streak più lunga di sempre
-    ultimoGiornoAttivo: null  // data "AAAA-MM-GG" dell'ultima attività
+    ultimoGiornoAttivo: null, // data "AAAA-MM-GG" dell'ultima attività
+    badge: []           // id dei badge conquistati
   };
 }
 
