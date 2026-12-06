@@ -86,6 +86,10 @@ function gestisciMessaggioPython(evento) {
     if (esecuzioneInCorso.mostra) {
       scriviInConsole(messaggio.testo, "errore");
     }
+  } else if (messaggio.tipo === "ingresso") {
+    if (esecuzioneInCorso.mostra) {
+      scriviInConsole(messaggio.testo, "ingresso");
+    }
   } else if (messaggio.tipo === "fine") {
     concludiEsecuzione({ ok: messaggio.ok, tempoScaduto: false });
   }
@@ -121,6 +125,7 @@ function fermaProgrammaTroppoLungo() {
 
 // Esegue il codice e restituisce una Promise con il risultato:
 // { ok, tempoScaduto, output, errori }
+// opzioni.ingresso -> righe per input()
 // opzioni.mostra   -> false per non scrivere nella console (verifica)
 function eseguiCodice(codice, opzioni) {
   return new Promise(function (risolvi) {
@@ -136,14 +141,20 @@ function eseguiCodice(codice, opzioni) {
       timer: setTimeout(fermaProgrammaTroppoLungo, CONFIG.tempoMassimoEsecuzione)
     };
     aggiornaBottoneEsegui();
-    workerPython.postMessage({ tipo: "esegui", codice: codice });
+    workerPython.postMessage({ tipo: "esegui", codice: codice, ingresso: opzioni.ingresso || [] });
   });
+}
+
+// Righe del riquadro "Dati per input()" (le righe vuote finali non contano)
+function leggiDatiIngresso() {
+  const testo = document.getElementById("dati-ingresso").value.replace(/\s+$/, "");
+  return testo === "" ? [] : testo.split("\n");
 }
 
 // Bottone Esegui
 bottoneEsegui.addEventListener("click", function () {
   pulisciConsole();
-  eseguiCodice(leggiCodice(), {});
+  eseguiCodice(leggiCodice(), { ingresso: leggiDatiIngresso() });
 });
 
 avviaPython();

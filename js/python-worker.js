@@ -15,6 +15,8 @@
 
 function lavoratorePython() {
   let pyodide = null;
+  let righeIngresso = [];   // valori da dare a input(), uno per riga
+  let rigaLetta = 0;
   const decodificatore = new TextDecoder();
 
   // Funzione Python che esegue il programma dello studente.
@@ -45,7 +47,7 @@ function lavoratorePython() {
     self.postMessage({ tipo: tipo, testo: testo });
   }
 
-  // Scarica Pyodide e prepara l'output
+  // Scarica Pyodide e prepara input/output
   async function caricaPython(indirizzo) {
     try {
       importScripts(indirizzo + "pyodide.js");
@@ -65,6 +67,19 @@ function lavoratorePython() {
         }
       });
 
+      // Ogni input() legge la riga successiva dei dati di ingresso.
+      // Finite le righe, input() dà errore (EOFError) come nel vero Python.
+      pyodide.setStdin({
+        stdin: function () {
+          if (rigaLetta >= righeIngresso.length) {
+            return undefined;
+          }
+          const riga = righeIngresso[rigaLetta++];
+          invia("ingresso", riga + "\n"); // lo mostriamo come in un terminale
+          return riga + "\n";
+        }
+      });
+
       pyodide.runPython(CODICE_ESECUZIONE);
       invia("pronto");
     } catch (errore) {
@@ -72,7 +87,9 @@ function lavoratorePython() {
     }
   }
 
-  function eseguiProgramma(codice) {
+  function eseguiProgramma(codice, ingresso) {
+    righeIngresso = ingresso || [];
+    rigaLetta = 0;
     let ok = false;
     try {
       ok = pyodide.globals.get("_esegui_programma")(codice);
@@ -87,7 +104,7 @@ function lavoratorePython() {
     if (messaggio.tipo === "carica") {
       caricaPython(messaggio.indirizzo);
     } else if (messaggio.tipo === "esegui") {
-      eseguiProgramma(messaggio.codice);
+      eseguiProgramma(messaggio.codice, messaggio.ingresso);
     }
   };
 }
