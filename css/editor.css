@@ -483,3 +483,46 @@ body {
   outline: 2px solid var(--primario);
   border-color: transparent;
 }
+
+/* ===== Responsive: tablet e smartphone ===== */
+@media (max-width: 960px) {
+  /* Il tutor va sotto l'editor */
+  .area-lavoro {
+    grid-template-columns: 1fr;
+  }
+
+  .tutor {
+    position: static;
+    height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .barra {
+    flex-wrap: wrap;
+  }
+
+  .scheda-esercizio {
+    padding: 16px;
+  }
+
+  .scheda-esercizio h1 {
+    font-size: 1.3rem;
+  }
+
+  .scelta-esercizio select {
+    width: 100%;
+  }
+
+  .editor {
+    height: 280px;
+  }
+
+  .pannello-testa {
+    flex-wrap: wrap;
+  }
+
+  .scorciatoie {
+    display: none; /* sul telefono non c'è la tastiera fisica */
+  }
+}
