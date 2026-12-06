@@ -48,3 +48,32 @@ Livelli: Principiante (0), Apprendista (40), Programmatore (100), Esperto (170),
 
 Basta aprire `login.html` (o `index.html`, che porta comunque al login) nel browser (oppure usare l'estensione *Live Server* di Visual Studio Code).
 I progressi vengono salvati nel browser (localStorage) finché non sarà pronto il backend.
+
+## Parte di Giovanni Messere
+
+- **Editor Python nel browser**: numeri di riga, indentazione automatica, esecuzione del codice con Pyodide (anche con `input()`), blocco dei cicli infiniti dopo 10 secondi.
+- **Esercizi**: esercizi collegati alle lezioni, verifica automatica della soluzione, salvataggio del codice per ogni utente, XP per ogni esercizio risolto.
+- **Tutor AI**: chat accanto all'editor che spiega gli errori in italiano, dà suggerimenti senza svelare la soluzione e risponde alle domande sul codice.
+
+## Struttura delle cartelle (editor e tutor)
+
+```
+editor.html               editor, esercizi e tutor
+css/editor.css            stili dell'editor e del tutor
+js/config.js              impostazioni (Pyodide, tempo massimo, indirizzo del tutor)
+js/integrazione.js        collegamento con login, progressi e XP
+js/dati-esercizi.js       esercizi di esempio con le prove per la verifica
+js/editor.js              numeri di riga, Tab e indentazione automatica
+js/python-worker.js       Python (Pyodide) eseguito in un processo separato
+js/esecuzione.js          esecuzione dei programmi e console dell'output
+js/esercizi.js            scelta dell'esercizio, verifica e salvataggio
+js/spiegazioni-errori.js  spiegazione degli errori Python in italiano
+js/tutor.js               chat del tutor AI
+tutor-server/             server Node.js che collega il tutor a Claude
+```
+
+## Come usare l'editor e il tutor
+
+Basta aprire `editor.html` (serve Internet per scaricare Pyodide la prima volta).
+Senza server il tutor dà le risposte di base: spiega gli errori e dà i suggerimenti degli esercizi.
+Per attivare le risposte dell'AI: nella cartella `tutor-server` eseguire `npm install` e `npm start` (serve una chiave API di Anthropic, vedi `tutor-server/README.md`).
