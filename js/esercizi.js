@@ -126,7 +126,7 @@ function apriEsercizio(id) {
     }
   } else {
     elTitoloEsercizio.textContent = "Editor Python";
-    elConsegna.textContent = "Scrivi e prova liberamente il tuo codice Python. Premi Esegui per provarlo.";
+    elConsegna.textContent = "Scrivi e prova liberamente il tuo codice Python. Se hai dubbi chiedi al tutor.";
     document.title = "Editor - CodeAcademy";
   }
   bottoneVerificaSoluzione.hidden = !esercizioCorrente;
@@ -134,6 +134,10 @@ function apriEsercizio(id) {
 
   const bozza = dati.bozze[idCorrente()];
   scriviCodice(bozza !== undefined ? bozza : codiceIniziale());
+
+  if (typeof quandoCambiaEsercizio === "function") {
+    quandoCambiaEsercizio(); // avvisa il tutor (tutor.js)
+  }
 }
 
 function codiceIniziale() {
@@ -237,7 +241,7 @@ bottoneVerificaSoluzione.addEventListener("click", async function () {
     scriviInConsole("\nOttimo lavoro! Esercizio risolto.\n", "successo");
     segnaEsercizioRisolto(esercizio);
   } else {
-    scriviInConsole("\nNon ancora: correggi il codice e riprova.\n", "sistema");
+    scriviInConsole("\nNon ancora: correggi il codice e riprova. Se sei bloccato chiedi un suggerimento al tutor.\n", "sistema");
   }
 });
 
