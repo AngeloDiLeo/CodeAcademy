@@ -1,0 +1,267 @@
+/* =====================================================
+   Stili della pagina Editor e del Tutor AI.
+   Usa gli stessi colori del resto del sito (style.css).
+   Le regole "di base" qui sotto servono solo quando la
+   pagina viene aperta senza style.css: hanno gli stessi
+   valori, quindi insieme non cambiano nulla.
+   ===================================================== */
+
+/* ===== Colori (uguali a style.css) ===== */
+:root {
+  --primario: #3b6fd8;
+  --primario-scuro: #2a52a8;
+  --giallo: #ffd43b;
+  --verde: #2f9e44;
+  --rosso: #e03131;
+  --sfondo: #f4f6fb;
+  --carta: #ffffff;
+  --testo: #1f2430;
+  --testo-chiaro: #5c6475;
+  --bordo: #dde2ec;
+  --raggio: 12px;
+  --ombra: 0 2px 8px rgba(20, 30, 60, 0.08);
+
+  /* Colori dell'editor (tema scuro) */
+  --editor-sfondo: #1f2430;
+  --editor-testo: #e9ecf2;
+  --editor-numeri: #6c7489;
+  --carattere-codice: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+/* ===== Base minima ===== */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+  line-height: 1.5;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--primario);
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--giallo);
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.menu a:hover,
+.menu a.attivo {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.bottone {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primario);
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottone:hover {
+  background: var(--primario-scuro);
+}
+
+.bottone:disabled {
+  background: var(--bordo);
+  color: var(--testo-chiaro);
+  cursor: not-allowed;
+}
+
+.bottone.secondario {
+  background: var(--carta);
+  color: var(--primario);
+  border: 2px solid var(--primario);
+}
+
+/* ===== Pagina più larga delle altre: servono due colonne ===== */
+.contenitore.largo {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ===== Bottoni piccoli dell'editor ===== */
+.bottone.piccolo {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.bottone.secondario.piccolo {
+  border-width: 1px;
+}
+
+.bottone.verde {
+  background: var(--verde);
+}
+
+.bottone.verde:hover {
+  background: #237a35;
+}
+
+/* ===== Area di lavoro: editor a sinistra, tutor a destra ===== */
+.area-lavoro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.colonna-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pannello {
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  overflow: hidden;
+}
+
+.pannello-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--bordo);
+  font-weight: 600;
+}
+
+.nome-file {
+  font-family: var(--carattere-codice);
+  font-size: 0.9rem;
+}
+
+.azioni-editor {
+  display: flex;
+  gap: 6px;
+}
+
+/* ===== Editor del codice ===== */
+.editor {
+  display: flex;
+  height: 340px;
+  background: var(--editor-sfondo);
+  resize: vertical;  /* l'utente può allungarlo trascinando l'angolo */
+  overflow: hidden;
+  min-height: 160px;
+}
+
+/* Numeri di riga e testo devono avere esattamente
+   lo stesso carattere e la stessa altezza di riga */
+.numeri-riga,
+.editor textarea {
+  margin: 0;
+  padding: 12px 10px;
+  font-family: var(--carattere-codice);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  tab-size: 4;
+}
+
+.numeri-riga {
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: right;
+  color: var(--editor-numeri);
+  background: #191d27;
+  overflow: hidden;
+  user-select: none;
+}
+
+.editor textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--editor-testo);
+  caret-color: var(--giallo);
+  white-space: pre;
+  overflow: auto;
+}
+
+/* ===== Console dell'output ===== */
+.console {
+  margin: 0;
+  min-height: 140px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  background: #11141b;
+  color: var(--editor-testo);
+  font-family: var(--carattere-codice);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console:empty::before {
+  content: "Premi \"Esegui\" per vedere qui il risultato del programma.";
+  color: var(--editor-numeri);
+}
+
+.console .errore {
+  color: #ff8787;
+}
+
+.console .ingresso {
+  color: var(--giallo);
+}
+
+.console .sistema {
+  color: #74c0fc;
+  font-style: italic;
+}
+
+.console .successo {
+  color: #8ce99a;
+  font-weight: 600;
+}
+
+.scorciatoie {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--testo-chiaro);
+}
