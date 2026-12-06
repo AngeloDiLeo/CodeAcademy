@@ -145,16 +145,4 @@ function eseguiCodice(codice, opzioni) {
   });
 }
 
-// Righe del riquadro "Dati per input()" (le righe vuote finali non contano)
-function leggiDatiIngresso() {
-  const testo = document.getElementById("dati-ingresso").value.replace(/\s+$/, "");
-  return testo === "" ? [] : testo.split("\n");
-}
-
-// Bottone Esegui
-bottoneEsegui.addEventListener("click", function () {
-  pulisciConsole();
-  eseguiCodice(leggiCodice(), { ingresso: leggiDatiIngresso() });
-});
-
 avviaPython();

@@ -136,6 +136,60 @@ body {
   background: #237a35;
 }
 
+/* ===== Scheda dell'esercizio ===== */
+.scheda-esercizio {
+  background: var(--carta);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  border-left: 6px solid var(--primario);
+}
+
+.scheda-esercizio h1 {
+  margin: 8px 0 4px;
+  font-size: 1.6rem;
+}
+
+.consegna {
+  margin: 0;
+  color: var(--testo-chiaro);
+  white-space: pre-line; /* rispetta gli "a capo" della consegna */
+}
+
+.scelta-esercizio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scelta-esercizio label {
+  font-weight: 600;
+}
+
+.scelta-esercizio select {
+  padding: 6px 10px;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--carta);
+  max-width: 100%;
+}
+
+.stato-esercizio {
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  background: var(--sfondo);
+}
+
+.stato-esercizio.risolto {
+  background: #ebfbee;
+  color: var(--verde);
+  font-weight: 600;
+}
+
 /* ===== Area di lavoro: editor a sinistra, tutor a destra ===== */
 .area-lavoro {
   display: grid;

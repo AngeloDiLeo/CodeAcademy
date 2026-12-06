@@ -19,7 +19,16 @@
 
   <main class="contenitore largo">
 
-    <h1>Editor Python</h1>
+    <!-- Esercizio scelto e sua consegna -->
+    <section class="scheda-esercizio">
+      <div class="scelta-esercizio">
+        <label for="scelta-esercizio">Esercizio</label>
+        <select id="scelta-esercizio"></select>
+        <span id="stato-esercizio" class="stato-esercizio" hidden></span>
+      </div>
+      <h1 id="titolo-esercizio">Editor Python</h1>
+      <p id="consegna-esercizio" class="consegna"></p>
+    </section>
 
     <div class="area-lavoro">
 
@@ -29,6 +38,7 @@
           <div class="pannello-testa">
             <span class="nome-file">main.py</span>
             <div class="azioni-editor">
+              <button id="bottone-ripristina" class="bottone piccolo secondario" title="Torna al codice iniziale">Ripristina</button>
               <button id="bottone-esegui" class="bottone piccolo" disabled>Caricamento di Python...</button>
             </div>
           </div>
@@ -47,6 +57,7 @@
           <div class="pannello-testa">
             <span>Output</span>
             <div class="azioni-editor">
+              <button id="bottone-verifica" class="bottone piccolo verde">Verifica soluzione</button>
               <button id="bottone-pulisci" class="bottone piccolo secondario">Pulisci</button>
             </div>
           </div>
@@ -59,8 +70,10 @@
   </main>
 
   <script src="js/config.js"></script>
+  <script src="js/dati-esercizi.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/python-worker.js"></script>
   <script src="js/esecuzione.js"></script>
+  <script src="js/esercizi.js"></script>
 </body>
 </html>
