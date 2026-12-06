@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor - CodeAcademy</title>
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="editor.html" class="attivo">Editor</a>
+      <a href="profilo.html">Profilo</a>
+    </nav>
+  </header>
+
+  <main class="contenitore largo">
+
+    <h1>Editor Python</h1>
+
+    <div class="area-lavoro">
+
+      <!-- Colonna di sinistra: editor, dati di input e output -->
+      <section class="colonna-editor">
+        <div class="pannello">
+          <div class="pannello-testa">
+            <span class="nome-file">main.py</span>
+            <div class="azioni-editor">
+            </div>
+          </div>
+          <div class="editor">
+            <pre id="numeri-riga" class="numeri-riga" aria-hidden="true">1</pre>
+            <textarea id="codice" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Codice Python"></textarea>
+          </div>
+        </div>
+
+        <p class="scorciatoie">Tab per indentare &middot; Shift + Tab per togliere l'indentazione</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/editor.js"></script>
+</body>
+</html>
