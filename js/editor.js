@@ -5,6 +5,7 @@
 //  - Tab e Shift+Tab per indentare (4 spazi)
 //  - dopo "Invio" mantiene l'indentazione e la aumenta
 //    se la riga finisce con i due punti (if, for, def...)
+//  - Ctrl+Invio per eseguire il programma
 // =====================================================
 
 const INDENTAZIONE = "    "; // in Python si usano 4 spazi
@@ -107,6 +108,13 @@ areaCodice.addEventListener("keydown", function (evento) {
   const testo = areaCodice.value;
   const cursore = areaCodice.selectionStart;
   const nienteSelezionato = areaCodice.selectionStart === areaCodice.selectionEnd;
+
+  // Ctrl+Invio (Cmd+Invio su Mac): esegue il programma
+  if (evento.key === "Enter" && (evento.ctrlKey || evento.metaKey)) {
+    evento.preventDefault();
+    document.getElementById("bottone-esegui").click();
+    return;
+  }
 
   // Tab e Shift+Tab: indentazione
   if (evento.key === "Tab") {

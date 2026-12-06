@@ -29,6 +29,7 @@
           <div class="pannello-testa">
             <span class="nome-file">main.py</span>
             <div class="azioni-editor">
+              <button id="bottone-esegui" class="bottone piccolo" disabled>Caricamento di Python...</button>
             </div>
           </div>
           <div class="editor">
@@ -37,11 +38,24 @@
           </div>
         </div>
 
-        <p class="scorciatoie">Tab per indentare &middot; Shift + Tab per togliere l'indentazione</p>
+        <div class="pannello">
+          <div class="pannello-testa">
+            <span>Output</span>
+            <div class="azioni-editor">
+              <button id="bottone-pulisci" class="bottone piccolo secondario">Pulisci</button>
+            </div>
+          </div>
+          <pre id="console" class="console" aria-live="polite"></pre>
+        </div>
+
+        <p class="scorciatoie">Ctrl + Invio per eseguire &middot; Tab per indentare &middot; Shift + Tab per togliere l'indentazione</p>
       </section>
     </div>
   </main>
 
+  <script src="js/config.js"></script>
   <script src="js/editor.js"></script>
+  <script src="js/python-worker.js"></script>
+  <script src="js/esecuzione.js"></script>
 </body>
 </html>
