@@ -93,6 +93,7 @@ function gestisciMessaggioPython(evento) {
 
 function concludiEsecuzione(esito) {
   const esecuzione = esecuzioneInCorso;
+  clearTimeout(esecuzione.timer);
   esecuzioneInCorso = null;
   aggiornaBottoneEsegui();
   esecuzione.risolvi({
@@ -101,6 +102,21 @@ function concludiEsecuzione(esito) {
     output: esecuzione.output,
     errori: esecuzione.errori
   });
+}
+
+// Se il programma dura troppo (es. ciclo infinito) il worker
+// viene chiuso e ne parte uno nuovo.
+function fermaProgrammaTroppoLungo() {
+  const secondi = CONFIG.tempoMassimoEsecuzione / 1000;
+  const messaggio = "Programma fermato: è durato più di " + secondi + " secondi. " +
+    "Forse c'è un ciclo che non finisce mai?\n";
+  workerPython.terminate();
+  esecuzioneInCorso.errori += messaggio;
+  if (esecuzioneInCorso.mostra) {
+    scriviInConsole("\n" + messaggio, "errore");
+  }
+  concludiEsecuzione({ ok: false, tempoScaduto: true });
+  avviaPython();
 }
 
 // Esegue il codice e restituisce una Promise con il risultato:
@@ -116,7 +132,8 @@ function eseguiCodice(codice, opzioni) {
       output: "",
       errori: "",
       mostra: opzioni.mostra !== false,
-      risolvi: risolvi
+      risolvi: risolvi,
+      timer: setTimeout(fermaProgrammaTroppoLungo, CONFIG.tempoMassimoEsecuzione)
     };
     aggiornaBottoneEsegui();
     workerPython.postMessage({ tipo: "esegui", codice: codice });
