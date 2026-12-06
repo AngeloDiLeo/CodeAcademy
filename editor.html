@@ -66,6 +66,23 @@
 
         <p class="scorciatoie">Ctrl + Invio per eseguire &middot; Tab per indentare &middot; Shift + Tab per togliere l'indentazione</p>
       </section>
+
+      <!-- Colonna di destra: tutor AI -->
+      <aside class="pannello tutor">
+        <div class="pannello-testa">
+          <span>&#129302; Tutor AI</span>
+        </div>
+        <div id="messaggi-tutor" class="messaggi-tutor" aria-live="polite"></div>
+        <div class="domande-rapide">
+          <button type="button" data-domanda="Perché il mio codice dà errore?">Spiegami l'errore</button>
+          <button type="button" data-domanda="Dammi un suggerimento senza dirmi la soluzione.">Un suggerimento</button>
+          <button type="button" data-domanda="Come posso migliorare il mio codice?">Migliora il codice</button>
+        </div>
+        <form id="modulo-tutor" class="modulo-tutor">
+          <textarea id="domanda-tutor" rows="2" placeholder="Fai una domanda al tutor... (Invio per inviare)"></textarea>
+          <button type="submit" id="bottone-invia-tutor" class="bottone">Invia</button>
+        </form>
+      </aside>
     </div>
   </main>
 
@@ -76,5 +93,6 @@
   <script src="js/python-worker.js"></script>
   <script src="js/esecuzione.js"></script>
   <script src="js/esercizi.js"></script>
+  <script src="js/tutor.js"></script>
 </body>
 </html>
