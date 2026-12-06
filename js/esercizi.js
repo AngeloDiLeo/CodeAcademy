@@ -100,7 +100,7 @@ function aggiornaStatoEsercizio() {
   const risolto = caricaDatiEditor().risolti.includes(esercizioCorrente.id);
   elStatoEsercizio.hidden = false;
   elStatoEsercizio.className = "stato-esercizio" + (risolto ? " risolto" : "");
-  elStatoEsercizio.textContent = risolto ? "✔ Risolto" : esercizioCorrente.xp + " XP";
+  elStatoEsercizio.textContent = risolto ? "✔ Risolto" : (esercizioCorrente.xp || XP_ESERCIZIO_PREDEFINITI) + " XP";
 }
 
 // Apre un esercizio (o l'editor libero) e carica il codice salvato
@@ -251,6 +251,7 @@ function segnaEsercizioRisolto(esercizio) {
     dati.risolti.push(esercizio.id);
     salvaDatiEditor(dati);
   }
+  premiaEsercizio(esercizio); // XP, solo la prima volta (integrazione.js)
   disegnaElencoEsercizi();
   elSceltaEsercizio.value = idCorrente();
   aggiornaStatoEsercizio();
