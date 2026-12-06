@@ -3,6 +3,8 @@
 // in più per scrivere Python:
 //  - numeri di riga
 //  - Tab e Shift+Tab per indentare (4 spazi)
+//  - dopo "Invio" mantiene l'indentazione e la aumenta
+//    se la riga finisce con i due punti (if, for, def...)
 // =====================================================
 
 const INDENTAZIONE = "    "; // in Python si usano 4 spazi
@@ -102,6 +104,8 @@ function togliIndentazione() {
 // ----- Tasti speciali -----
 
 areaCodice.addEventListener("keydown", function (evento) {
+  const testo = areaCodice.value;
+  const cursore = areaCodice.selectionStart;
   const nienteSelezionato = areaCodice.selectionStart === areaCodice.selectionEnd;
 
   // Tab e Shift+Tab: indentazione
@@ -113,6 +117,30 @@ areaCodice.addEventListener("keydown", function (evento) {
       inserisciTesto(INDENTAZIONE);
     } else {
       indentaRighe();
+    }
+    return;
+  }
+
+  // Invio: la nuova riga parte con la stessa indentazione di quella sopra
+  if (evento.key === "Enter" && !evento.shiftKey) {
+    evento.preventDefault();
+    const rigaCorrente = testo.slice(inizioRiga(testo, cursore), cursore);
+    let spazi = rigaCorrente.match(/^[ \t]*/)[0];
+    if (/:\s*$/.test(rigaCorrente)) {
+      spazi += INDENTAZIONE; // dopo if, for, while, def... si entra nel blocco
+    }
+    inserisciTesto("\n" + spazi);
+    return;
+  }
+
+  // Backspace negli spazi iniziali: toglie un livello intero di indentazione
+  if (evento.key === "Backspace" && nienteSelezionato && cursore > 0) {
+    const primaDelCursore = testo.slice(inizioRiga(testo, cursore), cursore);
+    if (/^ +$/.test(primaDelCursore)) {
+      evento.preventDefault();
+      const daTogliere = primaDelCursore.length % 4 || 4;
+      areaCodice.setSelectionRange(cursore - daTogliere, cursore);
+      inserisciTesto("");
     }
   }
 });
