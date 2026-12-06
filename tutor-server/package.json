@@ -1,0 +1,17 @@
+{
+  "name": "codeacademy-tutor-server",
+  "version": "1.0.0",
+  "description": "Server del tutor AI di CodeAcademy: riceve le domande dall'editor e risponde con Claude",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
