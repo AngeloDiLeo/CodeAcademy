@@ -1,6 +1,6 @@
 // =====================================================
 // Esercizi: scelta dell'esercizio, esecuzione, verifica
-// automatica della soluzione.
+// automatica della soluzione e salvataggio del codice.
 // =====================================================
 
 const ID_EDITOR_LIBERO = "libero"; // editor senza esercizio, per fare prove
@@ -20,14 +20,15 @@ let esercizioCorrente = null;  // null = editor libero
 let ultimoRisultato = null;
 
 // ----- Salvataggio (localStorage) -----
-// Gli esercizi risolti e l'ultimo esercizio aperto.
+// Per ogni utente: il codice scritto in ogni esercizio,
+// gli esercizi risolti e l'ultimo esercizio aperto.
 
 function chiaveEditor() {
-  return "codeacademy_editor";
+  return "codeacademy_editor_" + nomeUtenteEditor().toLowerCase();
 }
 
 function caricaDatiEditor() {
-  const iniziali = { risolti: [], ultimoEsercizio: null };
+  const iniziali = { bozze: {}, risolti: [], ultimoEsercizio: null };
   try {
     const testo = localStorage.getItem(chiaveEditor());
     if (testo) {
@@ -50,6 +51,19 @@ function salvaDatiEditor(dati) {
 function idCorrente() {
   return esercizioCorrente ? esercizioCorrente.id : ID_EDITOR_LIBERO;
 }
+
+// Il codice viene salvato mentre si scrive (al massimo ogni mezzo secondo)
+let timerSalvataggio = null;
+function salvaBozza() {
+  clearTimeout(timerSalvataggio);
+  timerSalvataggio = setTimeout(function () {
+    const dati = caricaDatiEditor();
+    dati.bozze[idCorrente()] = leggiCodice();
+    salvaDatiEditor(dati);
+  }, 500);
+}
+
+areaCodice.addEventListener("input", salvaBozza);
 
 // ----- Elenco degli esercizi -----
 
@@ -118,7 +132,8 @@ function apriEsercizio(id) {
   bottoneVerificaSoluzione.hidden = !esercizioCorrente;
   aggiornaStatoEsercizio();
 
-  scriviCodice(codiceIniziale());
+  const bozza = dati.bozze[idCorrente()];
+  scriviCodice(bozza !== undefined ? bozza : codiceIniziale());
 }
 
 function codiceIniziale() {
@@ -156,6 +171,7 @@ bottonePulisci.addEventListener("click", pulisciConsole);
 bottoneRipristina.addEventListener("click", function () {
   if (confirm("Vuoi davvero cancellare il tuo codice e tornare a quello iniziale?")) {
     scriviCodice(codiceIniziale());
+    salvaBozza();
   }
 });
 
