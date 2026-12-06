@@ -4,16 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editor - CodeAcademy</title>
+  <!-- style.css contiene gli stili comuni del sito, editor.css quelli di questa pagina -->
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/editor.css">
 </head>
 <body>
 
   <header class="barra">
     <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
     <nav class="menu">
       <a href="index.html">Lezioni</a>
       <a href="editor.html" class="attivo">Editor</a>
       <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
     </nav>
   </header>
 
@@ -87,6 +91,16 @@
     </div>
   </main>
 
+  <!-- File di Angelo (login, progressi, XP): se non ci sono l'editor funziona lo stesso -->
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/notifiche.js"></script>
+
+  <!-- Editor e tutor AI -->
   <script src="js/config.js"></script>
   <script src="js/integrazione.js"></script>
   <script src="js/dati-esercizi.js"></script>
