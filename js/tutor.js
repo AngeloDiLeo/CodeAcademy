@@ -128,12 +128,78 @@ function prossimoSuggerimento() {
   return "**Suggerimento " + (giaDati + 1) + " di " + elenco.length + ":** " + elenco[giaDati];
 }
 
+function rispostaSullErrore(contesto) {
+  if (!contesto.eseguito) {
+    return "Non hai ancora eseguito il programma. Premi **Esegui**: se compare un errore, chiedimi di nuovo e te lo spiego.";
+  }
+  const errore = spiegaErrore(contesto.errori);
+  if (!errore) {
+    let testo = "L'ultima volta il programma è andato fino in fondo senza errori.";
+    if (esercizioCorrente) {
+      testo += " Se il risultato non è quello giusto, premi **Verifica soluzione**: ti mostro l'output atteso accanto al tuo.";
+    }
+    return testo;
+  }
+  let testo = "Python dice: `" + errore.tipo + "`";
+  if (errore.riga) {
+    testo += " alla **riga " + errore.riga + "**";
+  }
+  return testo + ".\n\n" + errore.spiegazione;
+}
+
+// Piccoli controlli sullo stile del codice
+function consigliSulCodice(codice) {
+  const righe = codice.split("\n");
+  const consigli = [];
+
+  if (!codice.trim()) {
+    return "L'editor è vuoto: scrivi un po' di codice e poi ti dico cosa ne penso.";
+  }
+  if (righe.some(function (r) { return r.length > 79; })) {
+    consigli.push("Alcune righe sono molto lunghe: in Python si consiglia di non superare i 79 caratteri, così il codice si legge meglio.");
+  }
+  if (/==\s*(True|False)\b/.test(codice)) {
+    consigli.push("Non serve scrivere `== True`: `if condizione:` è già sufficiente (e `if not condizione:` al posto di `== False`).");
+  }
+  if (/range\(\s*0\s*,/.test(codice)) {
+    consigli.push("`range(0, n)` si può scrivere più semplicemente `range(n)`: parte già da 0.");
+  }
+  if (righe.some(function (r) { return /;\s*$/.test(r); })) {
+    consigli.push("In Python il punto e virgola a fine riga non serve: puoi toglierlo.");
+  }
+  const nomiCorti = (codice.match(/^\s*([a-zA-Z])\s*=[^=]/gm) || []).map(function (r) {
+    return r.trim()[0];
+  }).filter(function (nome) {
+    return !"ijkxyn".includes(nome);
+  });
+  if (nomiCorti.length > 0) {
+    consigli.push("Usa nomi di variabile che spiegano cosa contengono (es. `totale` invece di `" + nomiCorti[0] + "`).");
+  }
+  if (righe.length > 8 && !/#/.test(codice)) {
+    consigli.push("Aggiungi qualche commento con # per spiegare le parti principali del programma.");
+  }
+
+  if (consigli.length === 0) {
+    return "Il codice è ordinato e leggibile, bravo! Continua così!";
+  }
+  return "Ecco qualche consiglio:\n\n" + consigli.map(function (c) { return "- " + c; }).join("\n");
+}
+
 function rispostaOffline(contesto) {
   const domanda = contesto.domanda.toLowerCase();
   if (/suggeriment|aiut|indizi|bloccat|non so|come (si fa|faccio)/.test(domanda)) {
     return prossimoSuggerimento();
   }
-  return "Per ora posso darti i suggerimenti dell'esercizio, uno alla volta: premi **Un suggerimento**.";
+  if (/miglior|consigl|stile|ottimizz|pulit/.test(domanda)) {
+    return consigliSulCodice(contesto.codice);
+  }
+  if (/error|sbagli|non funziona|perch|non va/.test(domanda) || contesto.errori) {
+    return rispostaSullErrore(contesto);
+  }
+  return "Per ora posso aiutarti così:\n\n" +
+    "- **Spiegami l'errore**: ti spiego in italiano l'ultimo errore di Python\n" +
+    "- **Un suggerimento**: ti do un aiuto alla volta sull'esercizio\n" +
+    "- **Migliora il codice**: qualche consiglio sullo stile";
 }
 
 // ----- Invio di una domanda -----
