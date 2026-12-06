@@ -4,12 +4,14 @@
 // l'ultimo output o errore e la consegna dell'esercizio,
 // così può rispondere sul codice dello studente.
 //
-// Per ora il tutor dà le risposte di base, che funzionano
-// anche senza Internet. Il collegamento all'intelligenza
-// artificiale arriverà con il server del tutor.
+// Le domande vanno al server del tutor (tutor-server),
+// che le passa all'intelligenza artificiale. Se il server
+// non risponde, il tutor dà comunque delle risposte di
+// base: spiega gli errori e dà i suggerimenti dell'esercizio.
 // =====================================================
 
 const elMessaggiTutor = document.getElementById("messaggi-tutor");
+const elStatoTutor = document.getElementById("stato-tutor");
 const moduloTutor = document.getElementById("modulo-tutor");
 const elDomandaTutor = document.getElementById("domanda-tutor");
 const bottoneInviaTutor = document.getElementById("bottone-invia-tutor");
@@ -21,6 +23,16 @@ const LUNGHEZZA_MASSIMA_CODICE = 8000;
 let cronologiaTutor = [];        // { ruolo: "user" | "assistant", testo }
 let tutorOccupato = false;       // true mentre si aspetta una risposta
 const suggerimentiDati = {};     // id esercizio -> quanti suggerimenti già dati
+
+// ----- Stato del tutor (online / offline) -----
+
+function impostaStatoTutor(online) {
+  elStatoTutor.className = "stato-tutor" + (online ? " online" : "");
+  elStatoTutor.textContent = online ? "AI attiva" : "risposte di base";
+  elStatoTutor.title = online
+    ? "Le risposte arrivano dall'intelligenza artificiale"
+    : "Il server del tutor non è raggiungibile: il tutor spiega gli errori e dà i suggerimenti degli esercizi";
+}
 
 // ----- Messaggi della chat -----
 
@@ -108,11 +120,33 @@ function raccogliContesto(domanda) {
     esercizio: esercizioCorrente
       ? { titolo: esercizioCorrente.titolo, consegna: esercizioCorrente.consegna }
       : null,
-    cronologia: cronologiaTutor.slice(-10)
+    cronologia: cronologiaTutor.slice(-CONFIG.messaggiDaRicordare)
   };
 }
 
-// ----- Risposte di base -----
+// ----- Richiesta al server del tutor AI -----
+
+async function chiediAlServer(contesto) {
+  const controllo = new AbortController();
+  const timer = setTimeout(function () { controllo.abort(); }, CONFIG.tempoMassimoTutor);
+  try {
+    const risposta = await fetch(CONFIG.indirizzoTutor, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(contesto),
+      signal: controllo.signal
+    });
+    const dati = await risposta.json();
+    if (!risposta.ok || !dati.risposta) {
+      throw new Error(dati.errore || "Risposta non valida dal server");
+    }
+    return dati.risposta;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// ----- Risposte di base (senza server) -----
 
 function prossimoSuggerimento() {
   if (!esercizioCorrente) {
@@ -180,7 +214,7 @@ function consigliSulCodice(codice) {
   }
 
   if (consigli.length === 0) {
-    return "Il codice è ordinato e leggibile, bravo! Continua così!";
+    return "Il codice è ordinato e leggibile, bravo! Se vuoi una revisione più approfondita riprova quando il tutor AI è attivo.";
   }
   return "Ecco qualche consiglio:\n\n" + consigli.map(function (c) { return "- " + c; }).join("\n");
 }
@@ -196,7 +230,7 @@ function rispostaOffline(contesto) {
   if (/error|sbagli|non funziona|perch|non va/.test(domanda) || contesto.errori) {
     return rispostaSullErrore(contesto);
   }
-  return "Per ora posso aiutarti così:\n\n" +
+  return "Senza collegamento al tutor AI posso aiutarti così:\n\n" +
     "- **Spiegami l'errore**: ti spiego in italiano l'ultimo errore di Python\n" +
     "- **Un suggerimento**: ti do un aiuto alla volta sull'esercizio\n" +
     "- **Migliora il codice**: qualche consiglio sullo stile";
@@ -222,9 +256,24 @@ async function inviaDomanda(domanda) {
   const contesto = raccogliContesto(domanda);
   const inAttesa = aggiungiMessaggio("tutor-ai in-attesa", "Il tutor sta pensando...");
 
-  const risposta = rispostaOffline(contesto);
+  let risposta = null;
+  let nota = null;
+  if (CONFIG.indirizzoTutor) {
+    try {
+      risposta = await chiediAlServer(contesto);
+      impostaStatoTutor(true);
+    } catch (errore) {
+      console.warn("Tutor AI non disponibile:", errore.message);
+      impostaStatoTutor(false);
+      nota = "Risposta di base: il tutor AI non è raggiungibile in questo momento.";
+    }
+  }
+  if (risposta === null) {
+    risposta = rispostaOffline(contesto);
+  }
+
   inAttesa.remove();
-  aggiungiMessaggio("tutor-ai", risposta);
+  aggiungiMessaggio("tutor-ai", risposta, nota);
   cronologiaTutor.push({ ruolo: "user", testo: domanda });
   cronologiaTutor.push({ ruolo: "assistant", testo: risposta });
   bloccaTutor(false);
@@ -252,4 +301,5 @@ bottoniDomandeRapide.forEach(function (bottone) {
 });
 
 // ----- Avvio -----
+impostaStatoTutor(false);
 messaggioDiBenvenuto();
