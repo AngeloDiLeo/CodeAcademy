@@ -1,0 +1,212 @@
+[
+  {
+    "id": "PY001",
+    "difficolta": "facile",
+    "domanda": "Quale funzione mostra un testo nella console?",
+    "risposta_corretta": "print()",
+    "risposta_errata": "input()"
+  },
+  {
+    "id": "PY002",
+    "difficolta": "facile",
+    "domanda": "Quale tipo di dato rappresenta il valore True?",
+    "risposta_corretta": "bool",
+    "risposta_errata": "str"
+  },
+  {
+    "id": "PY003",
+    "difficolta": "facile",
+    "domanda": "Quale operatore si usa per confrontare due valori e verificare se sono uguali?",
+    "risposta_corretta": "==",
+    "risposta_errata": "="
+  },
+  {
+    "id": "PY004",
+    "difficolta": "facile",
+    "domanda": "Che cosa restituisce len([4, 8, 12])?",
+    "risposta_corretta": "3",
+    "risposta_errata": "24"
+  },
+  {
+    "id": "PY005",
+    "difficolta": "facile",
+    "domanda": "Quale parola chiave avvia una definizione di funzione?",
+    "risposta_corretta": "def",
+    "risposta_errata": "func"
+  },
+  {
+    "id": "PY006",
+    "difficolta": "medio",
+    "domanda": "Che cosa stampa il codice x = [1, 2]; x.append(3); print(x)?",
+    "risposta_corretta": "[1, 2, 3]",
+    "risposta_errata": "[1, 2]"
+  },
+  {
+    "id": "PY007",
+    "difficolta": "medio",
+    "domanda": "Quale valore restituisce una funzione che termina senza eseguire un'istruzione return?",
+    "risposta_corretta": "None",
+    "risposta_errata": "0"
+  },
+  {
+    "id": "PY008",
+    "difficolta": "medio",
+    "domanda": "Che cosa produce range(3) quando viene iterato?",
+    "risposta_corretta": "I valori 0, 1 e 2",
+    "risposta_errata": "I valori 1, 2 e 3"
+  },
+  {
+    "id": "PY009",
+    "difficolta": "medio",
+    "domanda": "Qual è il risultato di \"py\" + \"thon\"?",
+    "risposta_corretta": "\"python\"",
+    "risposta_errata": "\"py thon\""
+  },
+  {
+    "id": "PY010",
+    "difficolta": "medio",
+    "domanda": "Quale metodo aggiunge un singolo elemento alla fine di una lista?",
+    "risposta_corretta": "append()",
+    "risposta_errata": "add()"
+  },
+  {
+    "id": "PY011",
+    "difficolta": "difficile",
+    "domanda": "Qual è il risultato di [x * 2 for x in range(3)]?",
+    "risposta_corretta": "[0, 2, 4]",
+    "risposta_errata": "[2, 4, 6]"
+  },
+  {
+    "id": "PY012",
+    "difficolta": "difficile",
+    "domanda": "Quale operatore verifica se due variabili fanno riferimento allo stesso oggetto?",
+    "risposta_corretta": "is",
+    "risposta_errata": "=="
+  },
+  {
+    "id": "PY013",
+    "difficolta": "difficile",
+    "domanda": "Che cosa accade quando si chiama next() su un generatore che ha già esaurito i valori?",
+    "risposta_corretta": "Viene sollevata StopIteration",
+    "risposta_errata": "Viene restituito None"
+  },
+  {
+    "id": "PY014",
+    "difficolta": "difficile",
+    "domanda": "Se una funzione riceve una lista come argomento e modifica un suo elemento, la modifica è visibile anche al chiamante?",
+    "risposta_corretta": "Sì, perché la funzione opera sullo stesso oggetto lista",
+    "risposta_errata": "No, perché gli argomenti mutabili vengono sempre copiati"
+  },
+  {
+    "id": "PY015",
+    "difficolta": "difficile",
+    "domanda": "Che cosa restituisce dict.get(\"chiave\") se la chiave non esiste e non viene specificato un valore predefinito?",
+    "risposta_corretta": "None",
+    "risposta_errata": "KeyError"
+  },
+  {
+    "id": "PY016",
+    "difficolta": "facile",
+    "domanda": "Qual è l'indice del primo elemento di una lista in Python?",
+    "risposta_corretta": "0",
+    "risposta_errata": "1"
+  },
+  {
+    "id": "PY017",
+    "difficolta": "facile",
+    "domanda": "Quale simbolo si usa per iniziare un commento su una singola riga?",
+    "risposta_corretta": "#",
+    "risposta_errata": "//"
+  },
+  {
+    "id": "PY018",
+    "difficolta": "facile",
+    "domanda": "Quale tipo di dato restituisce input()?",
+    "risposta_corretta": "str",
+    "risposta_errata": "int"
+  },
+  {
+    "id": "PY019",
+    "difficolta": "facile",
+    "domanda": "Quale parentesi si usa comunemente per scrivere una tupla?",
+    "risposta_corretta": "()",
+    "risposta_errata": "{}"
+  },
+  {
+    "id": "PY020",
+    "difficolta": "facile",
+    "domanda": "Quale parola chiave importa un modulo, per esempio il modulo math?",
+    "risposta_corretta": "import",
+    "risposta_errata": "include"
+  },
+  {
+    "id": "PY021",
+    "difficolta": "medio",
+    "domanda": "Che cosa fa continue all'interno di un ciclo?",
+    "risposta_corretta": "Salta il resto dell'iterazione corrente e passa alla successiva",
+    "risposta_errata": "Termina immediatamente l'intero programma"
+  },
+  {
+    "id": "PY022",
+    "difficolta": "medio",
+    "domanda": "Che cosa verifica l'operatore in quando è usato con una lista?",
+    "risposta_corretta": "Se un elemento è contenuto nella lista",
+    "risposta_errata": "Se la lista contiene un numero di elementi pari"
+  },
+  {
+    "id": "PY023",
+    "difficolta": "medio",
+    "domanda": "Qual è il risultato di 7 // 2?",
+    "risposta_corretta": "3",
+    "risposta_errata": "3.5"
+  },
+  {
+    "id": "PY024",
+    "difficolta": "medio",
+    "domanda": "Che cosa fa break in un ciclo?",
+    "risposta_corretta": "Termina il ciclo più interno in cui si trova",
+    "risposta_errata": "Salta solo l'iterazione corrente e continua il ciclo"
+  },
+  {
+    "id": "PY025",
+    "difficolta": "medio",
+    "domanda": "Che cosa restituisce il metodo stringa.upper()?",
+    "risposta_corretta": "Una nuova stringa con i caratteri convertibili in maiuscolo",
+    "risposta_errata": "La stessa stringa modificata sul posto"
+  },
+  {
+    "id": "PY026",
+    "difficolta": "difficile",
+    "domanda": "Qual è una caratteristica di sorted(lista)?",
+    "risposta_corretta": "Restituisce una nuova lista ordinata senza modificare la lista originale",
+    "risposta_errata": "Ordina la lista originale e restituisce sempre None"
+  },
+  {
+    "id": "PY027",
+    "difficolta": "difficile",
+    "domanda": "A che cosa serve un blocco except associato a try?",
+    "risposta_corretta": "A gestire un'eccezione del tipo specificato che si verifica nel blocco try",
+    "risposta_errata": "A ripetere automaticamente il blocco try finché non termina"
+  },
+  {
+    "id": "PY028",
+    "difficolta": "difficile",
+    "domanda": "Quando si usa with open(...) per leggere un file, che cosa succede normalmente al file quando il blocco with termina?",
+    "risposta_corretta": "Il file viene chiuso automaticamente",
+    "risposta_errata": "Il file resta aperto fino alla chiusura del programma"
+  },
+  {
+    "id": "PY029",
+    "difficolta": "difficile",
+    "domanda": "Quale effetto ha l'uso di yield in una funzione?",
+    "risposta_corretta": "La funzione produce un generatore che fornisce valori durante l'iterazione",
+    "risposta_errata": "La funzione viene eseguita una sola volta e restituisce sempre una lista"
+  },
+  {
+    "id": "PY030",
+    "difficolta": "difficile",
+    "domanda": "Quando viene eseguito il codice dentro if __name__ == \"__main__\"?",
+    "risposta_corretta": "Quando il file viene eseguito direttamente come programma",
+    "risposta_errata": "Ogni volta che il file viene importato da un altro modulo"
+  }
+]
