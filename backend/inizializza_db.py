@@ -1,12 +1,9 @@
-import sqlite3
-from pathlib import Path
+"""Crea il database con tutte le tabelle.
 
+Uso:  python inizializza_db.py
+"""
 
-cartella = Path(__file__).resolve().parent
-schema = (cartella / "schema.sql").read_text(encoding="utf-8")
-percorso_db = cartella / "codeacademy.db"
+from database import inizializza, percorso_db
 
-with sqlite3.connect(percorso_db) as connessione:
-    connessione.executescript(schema)
-
-print("Database inizializzato in:", percorso_db)
+inizializza()
+print("Database inizializzato in:", percorso_db())
