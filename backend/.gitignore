@@ -1,0 +1,5 @@
+# Il database è locale: ognuno lo crea con  python inizializza_db.py
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
