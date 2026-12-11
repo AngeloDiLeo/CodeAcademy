@@ -18,6 +18,7 @@ from werkzeug.exceptions import HTTPException
 
 import database
 import autenticazione
+import banca_domande
 import progressi
 import test_docenti
 import invii
@@ -40,6 +41,7 @@ def crea_app(percorso_db=None):
     app.register_blueprint(progressi.bp, url_prefix="/api")
     app.register_blueprint(test_docenti.bp, url_prefix="/api")
     app.register_blueprint(invii.bp, url_prefix="/api")
+    app.register_blueprint(banca_domande.bp, url_prefix="/api")
     app.teardown_appcontext(chiudi_db)
 
     # Il sito può essere aperto anche da un altro indirizzo (es. Live Server

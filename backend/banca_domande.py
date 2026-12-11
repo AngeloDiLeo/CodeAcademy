@@ -1,9 +1,14 @@
 """Banca domande di Python: controllo e caricamento di domande.json."""
 
 import json
+import random
 import re
 
+from flask import Blueprint, jsonify, request
+
+from autenticazione import richiede_accesso
 from database import CARTELLA
+from utilita import ErroreApi, dati_json, db
 
 FILE_DOMANDE = CARTELLA / "domande.json"
 DIFFICOLTA = ("facile", "medio", "difficile")
@@ -55,3 +60,49 @@ def carica_banca_domande(connessione):
         domande,
     )
     return len(domande)
+
+
+# ----- API -----
+# Domande di allenamento a due risposte: il client riceve le
+# domande senza la soluzione e chiede al server se ha risposto bene.
+
+bp = Blueprint("banca_domande", __name__)
+MASSIMO_PER_RICHIESTA = 30
+
+
+@bp.get("/domande")
+@richiede_accesso
+def domande_casuali():
+    """Es. /api/domande?difficolta=facile&numero=5"""
+    difficolta = request.args.get("difficolta")
+    if difficolta is not None and difficolta not in DIFFICOLTA:
+        raise ErroreApi("Difficoltà non valida: usa facile, medio o difficile.")
+    numero = request.args.get("numero", "10")
+    if not numero.isdigit() or not 1 <= int(numero) <= MASSIMO_PER_RICHIESTA:
+        raise ErroreApi(f"Il numero di domande deve essere tra 1 e {MASSIMO_PER_RICHIESTA}.")
+
+    righe = db().execute(
+        """SELECT * FROM banca_domande WHERE (? IS NULL OR difficolta = ?)
+           ORDER BY random() LIMIT ?""",
+        (difficolta, difficolta, int(numero)),
+    ).fetchall()
+    domande = []
+    for riga in righe:
+        opzioni = [riga["risposta_corretta"], riga["risposta_errata"]]
+        random.shuffle(opzioni)  # la risposta giusta non è sempre la prima
+        domande.append({"id": riga["id"], "difficolta": riga["difficolta"],
+                        "domanda": riga["domanda"], "opzioni": opzioni})
+    return jsonify({"ok": True, "domande": domande})
+
+
+@bp.post("/domande/<id_domanda>/verifica")
+@richiede_accesso
+def verifica_risposta(id_domanda):
+    riga = db().execute("SELECT * FROM banca_domande WHERE id = ?", (id_domanda.upper(),)).fetchone()
+    if riga is None:
+        raise ErroreApi("Domanda non trovata.", 404)
+    risposta = dati_json().get("risposta")
+    if not isinstance(risposta, str):
+        raise ErroreApi("Manca la risposta.")
+    return jsonify({"ok": True, "giusta": risposta.strip() == riga["risposta_corretta"].strip(),
+                    "rispostaCorretta": riga["risposta_corretta"]})
