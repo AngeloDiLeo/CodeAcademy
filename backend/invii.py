@@ -10,7 +10,7 @@ from flask import Blueprint, g, jsonify
 from autenticazione import richiede_accesso
 from database import adesso
 from test_docenti import autore_del_test, leggi_test, normalizza_codice
-from utilita import ErroreApi, dati_json, db
+from utilita import ErroreApi, dati_json, db, testo
 
 bp = Blueprint("invii", __name__)
 
@@ -19,9 +19,14 @@ def descrivi_invio(riga):
     connessione = db()
     risposte = [r[0] for r in connessione.execute(
         "SELECT scelta FROM risposte_invio WHERE invio_id = ? ORDER BY posizione_domanda", (riga["id"],))]
-    return {"id": str(riga["id"]), "codice": riga["test_codice"], "studente": riga["studente"],
-            "risposte": risposte, "punteggio": riga["punteggio"], "totale": riga["totale"],
-            "inviatoIl": riga["inviato_il"]}
+    invio = {"id": str(riga["id"]), "codice": riga["test_codice"], "studente": riga["studente"],
+             "risposte": risposte, "punteggio": riga["punteggio"], "totale": riga["totale"],
+             "inviatoIl": riga["inviato_il"]}
+    feedback = connessione.execute("SELECT * FROM feedback WHERE invio_id = ?", (riga["id"],)).fetchone()
+    if feedback:
+        invio["feedback"] = {"testo": feedback["testo"], "data": feedback["scritto_il"],
+                             "letto": bool(feedback["letto"])}
+    return invio
 
 
 SELEZIONE_INVII = """SELECT invii.*, utenti.username AS studente FROM invii
@@ -92,3 +97,39 @@ def invii_del_test(codice):
     if autore_del_test(codice) != g.utente["id"]:
         raise ErroreApi("Solo il docente che ha creato il test può vedere il report.", 403)
     return jsonify({"ok": True, "invii": leggi_invii("invii.test_codice = ?", (normalizza_codice(codice),))})
+
+
+@bp.put("/invii/<int:invio_id>/feedback")
+@richiede_accesso
+def scrivi_feedback(invio_id):
+    """Il docente scrive (o modifica) il feedback per uno studente."""
+    invio = invio_per_id(invio_id)
+    if autore_del_test(invio["test_codice"]) != g.utente["id"]:
+        raise ErroreApi("Solo il docente che ha creato il test può scrivere il feedback.", 403)
+    testo_feedback = testo(dati_json(), "testo", 1000)
+    if len(testo_feedback) < 3:
+        raise ErroreApi("Scrivi un feedback di almeno 3 caratteri.")
+
+    connessione = db()
+    # Se il docente modifica il feedback, lo studente lo vede di nuovo come "nuovo"
+    connessione.execute(
+        """INSERT INTO feedback (invio_id, testo, scritto_il, letto) VALUES (?, ?, ?, 0)
+           ON CONFLICT (invio_id) DO UPDATE SET
+               testo = excluded.testo, scritto_il = excluded.scritto_il, letto = 0""",
+        (invio_id, testo_feedback, adesso()),
+    )
+    connessione.commit()
+    return jsonify({"ok": True, "invio": descrivi_invio(invio_per_id(invio_id))})
+
+
+@bp.post("/invii/<int:invio_id>/letto")
+@richiede_accesso
+def segna_letto(invio_id):
+    """Lo studente ha letto il feedback."""
+    invio = invio_per_id(invio_id)
+    if invio["studente_id"] != g.utente["id"]:
+        raise ErroreApi("Puoi segnare come letti solo i tuoi feedback.", 403)
+    connessione = db()
+    connessione.execute("UPDATE feedback SET letto = 1 WHERE invio_id = ?", (invio_id,))
+    connessione.commit()
+    return jsonify({"ok": True, "invio": descrivi_invio(invio_per_id(invio_id))})
