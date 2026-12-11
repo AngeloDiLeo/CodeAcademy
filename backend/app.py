@@ -20,6 +20,7 @@ import database
 import autenticazione
 import progressi
 import test_docenti
+import invii
 from utilita import ErroreApi, chiudi_db, risposta_errore
 
 PORTA = int(os.environ.get("PORTA", 8000))
@@ -38,6 +39,7 @@ def crea_app(percorso_db=None):
     app.register_blueprint(autenticazione.bp, url_prefix="/api")
     app.register_blueprint(progressi.bp, url_prefix="/api")
     app.register_blueprint(test_docenti.bp, url_prefix="/api")
+    app.register_blueprint(invii.bp, url_prefix="/api")
     app.teardown_appcontext(chiudi_db)
 
     # Il sito può essere aperto anche da un altro indirizzo (es. Live Server
