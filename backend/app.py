@@ -22,6 +22,7 @@ import banca_domande
 import progressi
 import test_docenti
 import invii
+import sincronizzazione
 from utilita import ErroreApi, chiudi_db, risposta_errore
 
 PORTA = int(os.environ.get("PORTA", 8000))
@@ -36,12 +37,17 @@ def crea_app(percorso_db=None):
     app.config["MAX_CONTENT_LENGTH"] = 200 * 1024  # al massimo 200 KB per richiesta
     app.config["PERCORSO_DB"] = Path(percorso_db or database.percorso_db())
     database.inizializza(app.config["PERCORSO_DB"])
+    # Al primo avvio la banca domande è vuota: la carichiamo da domande.json
+    with database.connetti(app.config["PERCORSO_DB"]) as connessione:
+        if connessione.execute("SELECT COUNT(*) FROM banca_domande").fetchone()[0] == 0:
+            banca_domande.carica_banca_domande(connessione)
 
     app.register_blueprint(autenticazione.bp, url_prefix="/api")
     app.register_blueprint(progressi.bp, url_prefix="/api")
     app.register_blueprint(test_docenti.bp, url_prefix="/api")
     app.register_blueprint(invii.bp, url_prefix="/api")
     app.register_blueprint(banca_domande.bp, url_prefix="/api")
+    app.register_blueprint(sincronizzazione.bp, url_prefix="/api")
     app.teardown_appcontext(chiudi_db)
 
     # Il sito può essere aperto anche da un altro indirizzo (es. Live Server
