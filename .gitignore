@@ -233,3 +233,8 @@ desktop.ini
 
 # Node (se servirà)
 node_modules/
+
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
