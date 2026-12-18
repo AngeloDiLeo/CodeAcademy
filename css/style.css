@@ -71,6 +71,7 @@ a {
 
 .menu {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -79,6 +80,7 @@ a {
   text-decoration: none;
   padding: 6px 12px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 .menu a:hover,
