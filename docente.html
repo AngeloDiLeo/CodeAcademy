@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area docente - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="docente.html" class="solo-docente attivo">Area docente</a>
+      <a href="miei-test.html" class="solo-studente">I miei test</a>
+      <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <h1>Area docente</h1>
+
+    <!-- Elenco dei test creati dal docente -->
+    <section>
+      <div class="intestazione-sezione">
+        <h2>I tuoi test</h2>
+        <button id="bottone-nuovo-test" class="bottone">+ Nuovo test</button>
+      </div>
+      <div id="elenco-test" class="elenco-test"></div>
+    </section>
+
+    <!-- Modulo per creare un test (nascosto finché non si preme "Nuovo test") -->
+    <section id="sezione-crea" class="blocco crea-test" hidden>
+      <h2>Nuovo test</h2>
+      <form id="modulo-test" class="modulo">
+        <label for="test-titolo">Titolo del test</label>
+        <input type="text" id="test-titolo" maxlength="80" required>
+
+        <label for="test-descrizione">Descrizione (facoltativa)</label>
+        <textarea id="test-descrizione" rows="2" maxlength="300"></textarea>
+
+        <h3>Domande</h3>
+        <p class="aiuto">Per ogni domanda scrivi da 2 a 4 risposte e seleziona quella corretta.</p>
+        <div id="elenco-domande"></div>
+        <button type="button" id="bottone-aggiungi-domanda" class="bottone secondario">+ Aggiungi domanda</button>
+
+        <p id="errore-test" class="messaggio-errore" hidden></p>
+        <div class="azioni-modulo">
+          <button type="button" id="bottone-annulla" class="bottone secondario">Annulla</button>
+          <button type="submit" class="bottone">Salva test</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/test.js"></script>
+  <script src="js/docente.js"></script>
+</body>
+</html>

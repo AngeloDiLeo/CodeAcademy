@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test - CodeAcademy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="docente.html" class="solo-docente">Area docente</a>
+      <a href="miei-test.html" class="solo-studente">I miei test</a>
+      <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <!-- Titolo, descrizione e autore del test -->
+    <section class="testata-test">
+      <h1 id="titolo-test">Test</h1>
+      <p id="info-test"></p>
+      <p id="descrizione-test"></p>
+    </section>
+
+    <!-- Domande: vengono create da js/test-studente.js -->
+    <form id="modulo-risposte">
+      <div id="domande-test"></div>
+      <div id="azioni-invio" class="azioni-invio">
+        <p id="errore-invio" class="messaggio-errore" hidden></p>
+        <button type="submit" class="bottone">Invia le risposte</button>
+      </div>
+    </form>
+
+    <!-- Esito dopo l'invio -->
+    <section id="esito-test" class="blocco risultato" hidden></section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/test.js"></script>
+  <script src="js/test-studente.js"></script>
+</body>
+</html>

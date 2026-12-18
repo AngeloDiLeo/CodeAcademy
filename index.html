@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAcademy - Impara Python</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
+    <nav class="menu">
+      <a href="index.html" class="attivo">Lezioni</a>
+      <a href="docente.html" class="solo-docente">Area docente</a>
+      <a href="miei-test.html" class="solo-studente">I miei test</a>
+      <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
+    </nav>
+  </header>
+
+  <main class="contenitore">
+    <section class="benvenuto">
+      <h1>Ciao <span id="nome-benvenuto"></span>, impara Python passo dopo passo</h1>
+      <p>Segui le lezioni nell'ordine, rispondi ai quiz e guadagna punti esperienza.</p>
+    </section>
+
+    <section>
+      <h2>Il tuo percorso</h2>
+      <!-- Le lezioni vengono inserite qui da JavaScript -->
+      <div id="elenco-lezioni" class="percorso"></div>
+    </section>
+  </main>
+
+  <!-- Gli script vanno in questo ordine: prima i dati, poi chi li usa -->
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
