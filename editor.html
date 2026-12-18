@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor - CodeAcademy</title>
+  <!-- style.css contiene gli stili comuni del sito, editor.css quelli di questa pagina -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="index.html" class="logo">Code<span>Academy</span></a>
+    <div id="contatori" class="contatori"></div>
+    <nav class="menu">
+      <a href="index.html">Lezioni</a>
+      <a href="editor.html" class="attivo">Editor</a>
+      <a href="profilo.html">Profilo</a>
+      <a href="#" id="bottone-esci">Esci</a>
+    </nav>
+  </header>
+
+  <main class="contenitore largo">
+
+    <!-- Esercizio scelto e sua consegna -->
+    <section class="scheda-esercizio">
+      <div class="scelta-esercizio">
+        <label for="scelta-esercizio">Esercizio</label>
+        <select id="scelta-esercizio"></select>
+        <span id="stato-esercizio" class="stato-esercizio" hidden></span>
+      </div>
+      <h1 id="titolo-esercizio">Editor Python</h1>
+      <p id="consegna-esercizio" class="consegna"></p>
+    </section>
+
+    <div class="area-lavoro">
+
+      <!-- Colonna di sinistra: editor, dati di input e output -->
+      <section class="colonna-editor">
+        <div class="pannello">
+          <div class="pannello-testa">
+            <span class="nome-file">main.py</span>
+            <div class="azioni-editor">
+              <button id="bottone-ripristina" class="bottone piccolo secondario" title="Torna al codice iniziale">Ripristina</button>
+              <button id="bottone-esegui" class="bottone piccolo" disabled>Caricamento di Python...</button>
+            </div>
+          </div>
+          <div class="editor">
+            <pre id="numeri-riga" class="numeri-riga" aria-hidden="true">1</pre>
+            <textarea id="codice" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Codice Python"></textarea>
+          </div>
+        </div>
+
+        <details class="pannello ingresso">
+          <summary>Dati per input()</summary>
+          <textarea id="dati-ingresso" rows="3" spellcheck="false" placeholder="Scrivi un valore per riga: ogni input() del programma legge la riga successiva"></textarea>
+        </details>
+
+        <div class="pannello">
+          <div class="pannello-testa">
+            <span>Output</span>
+            <div class="azioni-editor">
+              <button id="bottone-verifica" class="bottone piccolo verde">Verifica soluzione</button>
+              <button id="bottone-pulisci" class="bottone piccolo secondario">Pulisci</button>
+            </div>
+          </div>
+          <pre id="console" class="console" aria-live="polite"></pre>
+        </div>
+
+        <p class="scorciatoie">Ctrl + Invio per eseguire &middot; Tab per indentare &middot; Shift + Tab per togliere l'indentazione</p>
+      </section>
+
+      <!-- Colonna di destra: tutor AI -->
+      <aside class="pannello tutor">
+        <div class="pannello-testa">
+          <span>&#129302; Tutor AI</span>
+          <span id="stato-tutor" class="stato-tutor"></span>
+        </div>
+        <div id="messaggi-tutor" class="messaggi-tutor" aria-live="polite"></div>
+        <div class="domande-rapide">
+          <button type="button" data-domanda="Perché il mio codice dà errore?">Spiegami l'errore</button>
+          <button type="button" data-domanda="Dammi un suggerimento senza dirmi la soluzione.">Un suggerimento</button>
+          <button type="button" data-domanda="Come posso migliorare il mio codice?">Migliora il codice</button>
+        </div>
+        <form id="modulo-tutor" class="modulo-tutor">
+          <textarea id="domanda-tutor" rows="2" placeholder="Fai una domanda al tutor... (Invio per inviare)"></textarea>
+          <button type="submit" id="bottone-invia-tutor" class="bottone">Invia</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- File di Angelo (login, progressi, XP): se non ci sono l'editor funziona lo stesso -->
+  <script src="js/auth.js"></script>
+  <script src="js/protezione.js"></script>
+  <script src="js/dati-lezioni.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/contatori.js"></script>
+  <script src="js/notifiche.js"></script>
+
+  <!-- Editor e tutor AI -->
+  <script src="js/config.js"></script>
+  <script src="js/integrazione.js"></script>
+  <script src="js/dati-esercizi.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/python-worker.js"></script>
+  <script src="js/esecuzione.js"></script>
+  <script src="js/esercizi.js"></script>
+  <script src="js/spiegazioni-errori.js"></script>
+  <script src="js/tutor.js"></script>
+</body>
+</html>
